@@ -214,6 +214,9 @@ def cmd_publish():
         print(f"WARNING: only {left} items left in queue")
     if not entry["ok"]:
         sys.exit(1)
+    if "invalid_grant" in entry.get("yt_error", ""):
+        print("::error::YouTube token revoked/expired (invalid_grant) — Instagram/Facebook were published; renew YT_REFRESH_TOKEN")
+        sys.exit(2)  # fails the job after saving -> GitHub emails the owner
 
 
 def cmd_verify():

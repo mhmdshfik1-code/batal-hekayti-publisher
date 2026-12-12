@@ -14,10 +14,13 @@ def access_token():
 
 def upload(item):
     tok = access_token(); video = ROOT / item["video"]
-    title = item["caption"].split("\n")[0][:90] + " #Shorts"
-    meta = {"snippet": {"title": title, "description": item["caption"], "categoryId": "1", "defaultLanguage": "ar",
+    title = item["caption"].split("\n")[0][:88] + " #Shorts"
+    desc = item["caption"] + "\n\n#Shorts #صنع_بالذكاء_الاصطناعي"
+    kids = item.get("made_for_kids", True)   # kids' stories = True (COPPA); parent-facing (behind the scenes) = False
+    privacy = item.get("yt_privacy", "public")
+    meta = {"snippet": {"title": title, "description": desc, "categoryId": "1", "defaultLanguage": "ar",
                         "tags": ["بطل حكايتي", "قصص أطفال", "حواديت"]},
-            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": True, "containsSyntheticMedia": True}}
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": kids, "containsSyntheticMedia": True}}
     req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                                  data=json.dumps(meta).encode(), method="POST",
                                  headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
@@ -39,6 +42,10 @@ def upload(item):
 
 
 if __name__ == "__main__":
+    # test: youtube.py test r02  -> uploads UNLISTED; if YouTube returns "private" the project is locked (needs audit)
     q = json.loads((ROOT / "queue.json").read_text("utf-8"))
-    item = [i for i in q if i["id"] == sys.argv[2]][0]
-    print(upload(item))
+    item = dict([i for i in q if i["id"] == sys.argv[2]][0])
+    if sys.argv[1] == "test":
+        item["yt_privacy"] = "unlisted"
+    yid, link, st = upload(item)
+    print(json.dumps({"id": yid, "link": link, "privacyStatus": st, "locked": st == "private"}))
