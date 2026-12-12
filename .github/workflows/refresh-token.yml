@@ -1,0 +1,19 @@
+name: refresh-token
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly; IG token lives 60 days
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh
+        env: { IG_TOKEN: "${{ secrets.IG_TOKEN }}", NEW_TOKEN_FILE: /tmp/t }
+        run: python3 scripts/publish.py refresh
+      - name: Store new token
+        env: { GH_TOKEN: "${{ secrets.GH_PAT }}" }
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::GH_PAT missing, token not stored"; exit 0; fi
+          gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < /tmp/t; rm -f /tmp/t
