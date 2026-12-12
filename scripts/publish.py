@@ -199,6 +199,13 @@ def cmd_publish():
                 print("FB PUBLISHED", link)
             except Exception as fe:
                 entry.update(fb_ok=False, fb_error=str(fe)[:400]); print("FB FAILED (Instagram not affected):", fe)
+        if os.environ.get("YT_REFRESH_TOKEN"):
+            try:
+                sys.path.insert(0, str(ROOT / "scripts")); import youtube
+                yid, ylink, ystat = youtube.upload(item)
+                entry.update(yt_ok=True, yt_id=yid, yt_link=ylink, yt_privacy=ystat); print("YT", ylink, ystat)
+            except Exception as ye:
+                entry.update(yt_ok=False, yt_error=str(ye)[:400]); print("YT FAILED (others not affected):", ye)
     except Exception as e:  # keep item queued so tomorrow retries; fail the job so GitHub emails
         entry.update(ok=False, error=str(e)[:500])
         print("FAILED", e)
