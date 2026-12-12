@@ -38,6 +38,14 @@ def token():
     t = os.environ.get("IG_TOKEN", "").strip()
     if not t and not DRY:
         sys.exit("IG_TOKEN missing")
+    if FB and t:  # accept a user token too: swap it for the Page token of the linked page
+        try:
+            accs = http("GET", f"{API}/me/accounts", {"fields": "name,access_token,instagram_business_account", "access_token": t})
+            pages = [a for a in accs.get("data", []) if a.get("instagram_business_account")]
+            if pages:
+                return pages[0]["access_token"]
+        except RuntimeError:
+            pass  # already a Page token (me/accounts not valid on a page)
     return t
 
 
