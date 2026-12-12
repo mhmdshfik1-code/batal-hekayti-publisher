@@ -39,15 +39,19 @@ def http(method, url, params=None, data=None, headers=None, timeout=300):
         raise RuntimeError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:500]}")
 
 
+PAGE = {}
+
+
 def token():
     t = os.environ.get("IG_TOKEN", "").strip()
     if not t and not DRY:
         sys.exit("IG_TOKEN missing")
     if FB and t:  # accept a user token too: swap it for the Page token of the linked page
         try:
-            accs = http("GET", f"{API}/me/accounts", {"fields": "name,access_token,instagram_business_account", "access_token": t})
+            accs = http("GET", f"{API}/me/accounts", {"fields": "id,name,access_token,instagram_business_account", "access_token": t})
             pages = [a for a in accs.get("data", []) if a.get("instagram_business_account")]
             if pages:
+                PAGE.update(id=pages[0]["id"], token=pages[0]["access_token"])
                 return pages[0]["access_token"]
         except RuntimeError:
             pass  # already a Page token (me/accounts not valid on a page)
@@ -108,6 +112,31 @@ def publish_reel(tok, uid, item):
     return m["id"]
 
 
+def fb_publish(item):
+    """Same reel on the Facebook Page (needs pages_manage_posts). Never blocks Instagram."""
+    if not PAGE.get("id"):
+        raise RuntimeError("no page token (IG_TOKEN must be a user token with pages_show_list)")
+    video = ROOT / item["video"]; b = "----batal" + str(int(time.time()))
+    parts = []
+    for k, v in (("description", caption_of(item)), ("published", "true"), ("access_token", PAGE["token"])):
+        parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="source"; filename="reel.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode())
+    body = b"".join(parts) + video.read_bytes() + f"\r\n--{b}--\r\n".encode()
+    host = API.replace("graph.facebook.com", "graph-video.facebook.com")
+    r = http("POST", f"{host}/{PAGE['id']}/videos", data=body,
+             headers={"Content-Type": f"multipart/form-data; boundary={b}"}, timeout=600)
+    vid = r["id"]; link = None
+    for _ in range(12):  # permalink appears after processing
+        try:
+            link = http("GET", f"{API}/{vid}", {"fields": "permalink_url", "access_token": PAGE["token"]}).get("permalink_url")
+        except RuntimeError:
+            link = None
+        if link: break
+        time.sleep(10)
+    if link and link.startswith("/"): link = "https://www.facebook.com" + link
+    return vid, link
+
+
 def media_info(tok, mid):
     return http("GET", f"{API}/{mid}", {
         "fields": "id,permalink,media_product_type,media_type,timestamp", "access_token": tok})
@@ -154,6 +183,13 @@ def cmd_publish():
         entry.update(ok=True, media_id=mid, permalink=info.get("permalink"), type=info.get("media_product_type"))
         item["status"] = "published"; item["permalink"] = info.get("permalink")
         print("PUBLISHED", item["id"], info.get("permalink"))
+        if os.environ.get("FB_PAGE", "on") == "on":
+            try:
+                vid, link = fb_publish(item)
+                entry.update(fb_ok=True, fb_video_id=vid, fb_permalink=link); item["fb_permalink"] = link
+                print("FB PUBLISHED", link)
+            except Exception as fe:
+                entry.update(fb_ok=False, fb_error=str(fe)[:400]); print("FB FAILED (Instagram not affected):", fe)
     except Exception as e:  # keep item queued so tomorrow retries; fail the job so GitHub emails
         entry.update(ok=False, error=str(e)[:500])
         print("FAILED", e)
