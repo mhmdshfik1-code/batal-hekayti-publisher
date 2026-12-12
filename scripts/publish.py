@@ -18,7 +18,12 @@ FB = "graph.facebook.com" in API
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "queue.json"
 LOG = ROOT / "log.json"
-CAIRO = dt.timezone(dt.timedelta(hours=2))  # Egypt has no DST in Dec–Apr; we only use the date
+from zoneinfo import ZoneInfo
+CAIRO = ZoneInfo("Africa/Cairo")  # handles Egypt DST (2026: Apr 24 – Oct 30)
+EXP_START = dt.date(2026, 12, 12)   # slot experiment: day 0 = 21:00, then alternate 13:00 / 21:00 for 14 days
+EXP_DAYS = 14
+EARLY_MIN, ON_TIME_MIN = 15, 30     # start waiting 15 min before slot; >30 min late = flagged late, not counted
+INSIGHTS = ROOT / "insights.csv"
 DRY = "--dry-run" in sys.argv
 
 
@@ -108,11 +113,27 @@ def media_info(tok, mid):
         "fields": "id,permalink,media_product_type,media_type,timestamp", "access_token": tok})
 
 
+def slot_for(day):
+    d = (day - EXP_START).days
+    if 0 <= d < EXP_DAYS:
+        return (21 if d % 2 == 0 else 13), True
+    cfg = load(ROOT / "slot.json", {"hour": 21})
+    return cfg["hour"], False
+
+
 def cmd_publish():
     q, log = load(QUEUE, []), load(LOG, [])
-    today = dt.datetime.now(CAIRO).date().isoformat()
+    now = dt.datetime.now(CAIRO); today = now.date().isoformat()
+    hour, in_exp = slot_for(now.date())
+    slot = now.replace(hour=hour, minute=0, second=0, microsecond=0)
+    mins = (now - slot).total_seconds() / 60
     if any(e.get("date") == today and e.get("ok") for e in log):
         print("already published today:", today); return
+    if "--now" not in sys.argv:
+        if mins < -EARLY_MIN or mins > 120:
+            print(f"not slot time (slot {hour}:00 Cairo, now {now:%H:%M})"); return
+        if mins < 0:
+            time.sleep(-mins * 60); now = dt.datetime.now(CAIRO); mins = (now - slot).total_seconds() / 60
     due = [i for i in q if i.get("status") == "queued" and i["date"] <= today]
     if not due:
         print("nothing due — QUEUE EMPTY?" if not any(i.get("status") == "queued" for i in q) else "nothing due today")
@@ -124,7 +145,9 @@ def cmd_publish():
     if not os.environ.get("IG_TOKEN", "").strip():
         print("::warning::IG_TOKEN not set yet — skipping (setup not finished)"); return
     tok = token(); uid = ig_user_id(tok)
-    entry = {"date": today, "id": item["id"], "at": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z"}
+    entry = {"date": today, "id": item["id"], "at": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
+             "slot": f"{hour}:00", "exp": in_exp, "late_min": round(max(mins, 0)),
+             "counted": in_exp and mins <= ON_TIME_MIN and "--now" not in sys.argv}
     try:
         mid = publish_reel(tok, uid, item)
         info = media_info(tok, mid)
@@ -157,6 +180,50 @@ def cmd_verify():
         sys.exit(1)
 
 
+def cmd_insights():
+    """views/reach at 24h and 72h per reel -> insights.csv (needs instagram_manage_insights)."""
+    import csv
+    log = load(LOG, []); rows = {}
+    if INSIGHTS.exists():
+        for r in csv.DictReader(INSIGHTS.open(encoding="utf-8")): rows[r["media_id"]] = r
+    if not os.environ.get("IG_TOKEN", "").strip(): return
+    tok = None; now = dt.datetime.utcnow()
+    for e in log:
+        if not e.get("ok"): continue
+        age_h = (now - dt.datetime.fromisoformat(e["at"].rstrip("Z"))).total_seconds() / 3600
+        r = rows.setdefault(e["media_id"], {"reel": e["id"], "media_id": e["media_id"], "slot": e.get("slot", ""),
+            "date": e["date"], "counted": e.get("counted", False), "views_24h": "", "reach_24h": "", "views_72h": "", "reach_72h": ""})
+        for h in (24, 72):
+            if age_h >= h and not r[f"views_{h}h"]:
+                tok = tok or token()
+                try:
+                    d = http("GET", f"{API}/{e['media_id']}/insights", {"metric": "views,reach", "access_token": tok})
+                    vals = {m["name"]: m["values"][0]["value"] for m in d.get("data", [])}
+                    r[f"views_{h}h"], r[f"reach_{h}h"] = vals.get("views", ""), vals.get("reach", "")
+                    r[f"read_{h}h_at"] = now.isoformat(timespec="minutes")
+                except RuntimeError as ex:
+                    print(f"insights {e['id']} {h}h failed: {ex}")
+    cols = ["reel", "media_id", "slot", "date", "counted", "views_24h", "reach_24h", "views_72h", "reach_72h", "read_24h_at", "read_72h_at"]
+    with INSIGHTS.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, cols, extrasaction="ignore"); w.writeheader()
+        for r in rows.values(): w.writerow({c: r.get(c, "") for c in cols})
+
+
+def cmd_decide():
+    """after the 14-day test: median views_24h per slot; >=30% higher wins, else 21:00. An indicator, not a verdict."""
+    import csv, statistics as st
+    rows = [r for r in csv.DictReader(INSIGHTS.open(encoding="utf-8")) if r["counted"] == "True" and r["views_24h"]]
+    by = {s: [int(r["views_24h"]) for r in rows if r["slot"] == s] for s in ("13:00", "21:00")}
+    med = {s: (st.median(v) if v else None) for s, v in by.items()}
+    a, b = med["13:00"], med["21:00"]
+    win = "21:00"
+    if a and b and a >= 1.3 * b: win = "13:00"
+    res = {"n": {s: len(v) for s, v in by.items()}, "median_views_24h": med, "winner": win, "note": "مؤشر مش حكم نهائي (عينة صغيرة)"}
+    print(json.dumps(res, ensure_ascii=False))
+    if all(len(v) >= 5 for v in by.values()):
+        save(ROOT / "slot.json", {"hour": int(win[:2]), "decided": res})
+
+
 def cmd_refresh():
     if FB:
         print("page token from a long-lived user token does not expire — nothing to refresh"); return
@@ -170,4 +237,4 @@ def cmd_refresh():
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    {"publish": cmd_publish, "verify": cmd_verify, "refresh": cmd_refresh}[args[0] if args else "publish"]()
+    {"publish": cmd_publish, "verify": cmd_verify, "refresh": cmd_refresh, "insights": cmd_insights, "decide": cmd_decide}[args[0] if args else "publish"]()
