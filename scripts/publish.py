@@ -24,6 +24,8 @@ EXP_START = dt.date(2026, 12, 12)   # slot experiment: day 0 = 21:00, then alter
 EXP_DAYS = 14
 EARLY_MIN, ON_TIME_MIN = 15, 30     # start waiting 15 min before slot; >30 min late = flagged late, not counted
 INSIGHTS = ROOT / "insights.csv"
+REPO = os.environ.get("GITHUB_REPOSITORY", "mhmdshfik1-code/batal-hekayti-publisher")
+RAW = f"https://raw.githubusercontent.com/{REPO}/main/"  # repo is public → covers are reachable by Meta
 DRY = "--dry-run" in sys.argv
 
 
@@ -89,10 +91,13 @@ def publish_reel(tok, uid, item):
     video = ROOT / item["video"]
     size = video.stat().st_size
     # 1) resumable container (no public hosting needed)
-    c = http("POST", f"{API}/{uid}/media", {
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption_of(item),
-        "share_to_feed": "true", "thumb_offset": str(item.get("thumb_offset_ms", 1500)),
-        "access_token": tok})
+    params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption_of(item),
+              "share_to_feed": "true", "access_token": tok}
+    if item.get("cover") and (ROOT / item["cover"]).exists():
+        params["cover_url"] = RAW + item["cover"]          # professional cover (grid + reels tab)
+    else:
+        params["thumb_offset"] = str(item.get("thumb_offset_ms", 1500))
+    c = http("POST", f"{API}/{uid}/media", params)
     cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v24.0/{c['id']}"
     # 2) upload bytes
     http("POST", uri, data=video.read_bytes(), headers={
@@ -121,7 +126,11 @@ def fb_publish(item):
     for k, v in (("description", caption_of(item)), ("published", "true"), ("access_token", PAGE["token"])):
         parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
     parts.append(f'--{b}\r\nContent-Disposition: form-data; name="source"; filename="reel.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode())
-    body = b"".join(parts) + video.read_bytes() + f"\r\n--{b}--\r\n".encode()
+    body = b"".join(parts) + video.read_bytes() + b"\r\n"
+    if item.get("cover") and (ROOT / item["cover"]).exists():  # custom thumbnail on the Page video
+        body += (f'--{b}\r\nContent-Disposition: form-data; name="thumb"; filename="cover.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode()
+                 + (ROOT / item["cover"]).read_bytes() + b"\r\n")
+    body += f"--{b}--\r\n".encode()
     host = API.replace("graph.facebook.com", "graph-video.facebook.com")
     r = http("POST", f"{host}/{PAGE['id']}/videos", data=body,
              headers={"Content-Type": f"multipart/form-data; boundary={b}"}, timeout=600)
