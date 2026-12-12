@@ -19,7 +19,7 @@ IG_TOKEN (long-lived user token, ~60 days, renew before 1 Feb 2027), IG_USER_ID,
 
 ## Fallbacks
 Scheduler: GitHub Actions → Cloudflare Workers Cron → Buffer queue.
-YouTube auth: Personal-mode OAuth client → unverified app in production (GitHub Pages home/privacy) → Buffer.
+YouTube auth (done 2026-12-12): Desktop OAuth client in an unverified app **In production** (home/privacy/terms on GitHub Pages `docs/`, Search Console verified) → refresh token has no expiry. Test upload unlisted stayed unlisted (no audit lock). Custom thumbnails need a phone-verified channel (403, non-blocking). Fallback: Buffer.
 Pages: GitHub Pages → Cloudflare Pages.
 
 ## Minutes
