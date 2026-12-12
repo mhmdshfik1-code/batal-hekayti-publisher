@@ -1,0 +1,19 @@
+[
+ {
+  "date": "2026-12-12",
+  "id": "r01",
+  "at": "2026-12-12T19:17:41Z",
+  "slot": "21:00",
+  "exp": true,
+  "late_min": 18,
+  "counted": true,
+  "ok": true,
+  "media_id": "17960216631316210",
+  "permalink": "https://www.instagram.com/reel/Dg3CQWezMkL/",
+  "type": "REELS",
+  "fb_ok": true,
+  "fb_video_id": "1201224265566537",
+  "fb_permalink": "https://www.facebook.com/reel/1201224265566537/",
+  "note": "manual run (GitHub billing lock blocked the scheduled runs); log restored by hand after Save-log bug"
+ }
+]
