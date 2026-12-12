@@ -108,6 +108,8 @@ def cmd_publish():
     left = sum(1 for i in q if i.get("status") == "queued") - 1
     if DRY:
         caption_of(item); print("DRY would publish", item["id"], item["video"], "| left after:", left); return
+    if not os.environ.get("IG_TOKEN", "").strip():
+        print("::warning::IG_TOKEN not set yet — skipping (setup not finished)"); return
     tok = token(); uid = ig_user_id(tok)
     entry = {"date": today, "id": item["id"], "at": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z"}
     try:
@@ -131,6 +133,8 @@ def cmd_verify():
     ok = [e for e in log if e.get("ok")]
     if not ok:
         print("no published posts yet"); return
+    if not os.environ.get("IG_TOKEN", "").strip():
+        return
     tok = token(); last = ok[-1]
     info = media_info(tok, last["media_id"])
     # a media object with a permalink and REELS type is live/public on a public business account
