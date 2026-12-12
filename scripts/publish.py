@@ -12,7 +12,9 @@ Usage:
 """
 import json, os, sys, time, datetime as dt, pathlib, urllib.request, urllib.parse, urllib.error
 
-API = "https://graph.instagram.com/v24.0"
+# default: Facebook Login path (Page-linked IG Business). IG_API=https://graph.instagram.com/v24.0 for Instagram Login.
+API = os.environ.get("IG_API", "").strip() or "https://graph.facebook.com/v24.0"
+FB = "graph.facebook.com" in API
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "queue.json"
 LOG = ROOT / "log.json"
@@ -43,6 +45,9 @@ def ig_user_id(tok):
     uid = os.environ.get("IG_USER_ID", "").strip()
     if uid:
         return uid
+    if FB:  # page token -> page -> instagram_business_account
+        pg = http("GET", f"{API}/me", {"fields": "instagram_business_account", "access_token": tok})
+        return pg["instagram_business_account"]["id"]
     me = http("GET", f"{API}/me", {"fields": "user_id,username", "access_token": tok})
     return me["user_id"]
 
@@ -145,6 +150,8 @@ def cmd_verify():
 
 
 def cmd_refresh():
+    if FB:
+        print("page token from a long-lived user token does not expire — nothing to refresh"); return
     tok = token()
     r = http("GET", "https://graph.instagram.com/refresh_access_token",
              {"grant_type": "ig_refresh_token", "access_token": tok})
