@@ -87,34 +87,49 @@ def caption_of(item):
     return cap
 
 
-def publish_reel(tok, uid, item):
-    video = ROOT / item["video"]
-    size = video.stat().st_size
-    # 1) resumable container (no public hosting needed)
-    params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption_of(item),
-              "share_to_feed": "true", "access_token": tok}
-    if item.get("cover") and (ROOT / item["cover"]).exists():
-        params["cover_url"] = RAW + item["cover"]          # professional cover (grid + reels tab)
+def _container(tok, uid, item, mode):
+    params = {"media_type": "REELS", "caption": caption_of(item), "share_to_feed": "true", "access_token": tok}
+    has_cover = item.get("cover") and (ROOT / item["cover"]).exists()
+    if mode in ("resumable_cover", "url_cover") and has_cover:
+        params["cover_url"] = RAW + item["cover"]
     else:
         params["thumb_offset"] = str(item.get("thumb_offset_ms", 1500))
+    if mode == "url_cover":
+        params["video_url"] = RAW + item["video"]
+        return http("POST", f"{API}/{uid}/media", params)["id"]
+    params["upload_type"] = "resumable"
     c = http("POST", f"{API}/{uid}/media", params)
-    cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v24.0/{c['id']}"
-    # 2) upload bytes
+    video = ROOT / item["video"]
+    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v24.0/{c['id']}"
     http("POST", uri, data=video.read_bytes(), headers={
-        "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)}, timeout=600)
-    # 3) wait for processing (max ~5 min)
+        "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(video.stat().st_size)}, timeout=600)
+    return c["id"]
+
+
+def _wait(tok, cid):
     for _ in range(30):
         st = http("GET", f"{API}/{cid}", {"fields": "status_code,status", "access_token": tok})
         if st.get("status_code") == "FINISHED":
-            break
+            return
         if st.get("status_code") in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"container {cid} {st}")
         time.sleep(10)
-    else:
-        raise RuntimeError(f"container {cid} not ready after 5 min")
-    # 4) publish
-    m = http("POST", f"{API}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
-    return m["id"]
+    raise RuntimeError(f"container {cid} not ready after 5 min")
+
+
+def publish_reel(tok, uid, item):
+    """Try: resumable+cover -> public URL+cover -> resumable+frame thumbnail. Records which path worked."""
+    errs = []
+    for mode in ("resumable_cover", "url_cover", "resumable_frame"):
+        try:
+            cid = _container(tok, uid, item, mode); _wait(tok, cid)
+            m = http("POST", f"{API}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
+            item["ig_mode"] = mode
+            if errs: print("IG fallback used:", mode, "| earlier:", errs)
+            return m["id"]
+        except RuntimeError as e:
+            errs.append(f"{mode}: {str(e)[:200]}"); print("IG attempt failed:", errs[-1])
+    raise RuntimeError(" || ".join(errs))
 
 
 def fb_publish(item):
@@ -190,6 +205,7 @@ def cmd_publish():
     try:
         mid = publish_reel(tok, uid, item)
         info = media_info(tok, mid)
+        entry.update(ig_mode=item.get("ig_mode"))
         entry.update(ok=True, media_id=mid, permalink=info.get("permalink"), type=info.get("media_product_type"))
         item["status"] = "published"; item["permalink"] = info.get("permalink")
         print("PUBLISHED", item["id"], info.get("permalink"))
