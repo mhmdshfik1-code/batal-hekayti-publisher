@@ -15,5 +15,16 @@
   "fb_video_id": "1201224265566537",
   "fb_permalink": "https://www.facebook.com/reel/1201224265566537/",
   "note": "manual run (GitHub billing lock blocked the scheduled runs); log restored by hand after Save-log bug"
+ },
+ {
+  "date": "2026-12-13",
+  "id": "r02",
+  "at": "2026-12-13T16:38:32Z",
+  "slot": "13:00",
+  "exp": true,
+  "late_min": 339,
+  "counted": false,
+  "ok": false,
+  "error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17870663196694634 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
  }
 ]
