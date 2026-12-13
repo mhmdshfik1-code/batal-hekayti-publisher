@@ -26,5 +26,26 @@
   "counted": false,
   "ok": false,
   "error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17870663196694634 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+ },
+ {
+  "date": "2026-12-13",
+  "id": "r02",
+  "at": "2026-12-13T16:49:45Z",
+  "slot": "13:00",
+  "exp": true,
+  "late_min": 350,
+  "counted": false,
+  "ig_mode": "url_cover",
+  "ok": true,
+  "media_id": "18108615710373341",
+  "permalink": "https://www.instagram.com/reel/Dg5WPuvuTVN/",
+  "type": "REELS",
+  "fb_ok": true,
+  "fb_video_id": "3021374558229071",
+  "fb_permalink": "https://www.facebook.com/reel/3021374558229071/",
+  "yt_ok": true,
+  "yt_id": "Q0dP8Uhtm_4",
+  "yt_link": "https://youtube.com/shorts/Q0dP8Uhtm_4",
+  "yt_privacy": "public"
  }
 ]
