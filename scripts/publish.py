@@ -168,8 +168,9 @@ def cmd_publish():
     if any(e.get("date") == today and e.get("ok") for e in log):
         print("already published today:", today); return
     if "--now" not in sys.argv:
-        if mins < -EARLY_MIN or mins > 120:
-            print(f"not slot time (slot {hour}:00 Cairo, now {now:%H:%M})"); return
+        if mins < -EARLY_MIN:
+            print(f"not slot time yet (slot {hour}:00 Cairo, now {now:%H:%M})"); return
+        # slot passed and nothing published today -> publish late (flagged, not counted) so no day stays empty
         if mins < 0:
             time.sleep(-mins * 60); now = dt.datetime.now(CAIRO); mins = (now - slot).total_seconds() / 60
     due = [i for i in q if i.get("status") == "queued" and i["date"] <= today]
