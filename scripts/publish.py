@@ -118,9 +118,9 @@ def _wait(tok, cid):
 
 
 def publish_reel(tok, uid, item):
-    """Try: resumable+cover -> public URL+cover -> resumable+frame thumbnail. Records which path worked."""
+    """Try: public URL+cover -> resumable+cover -> resumable+frame thumbnail. Records which path worked."""
     errs = []
-    for mode in ("resumable_cover", "url_cover", "resumable_frame"):
+    for mode in ("url_cover", "resumable_cover", "resumable_frame"):  # url_cover worked 13/12; resumable+cover 400s
         try:
             cid = _container(tok, uid, item, mode); _wait(tok, cid)
             m = http("POST", f"{API}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
