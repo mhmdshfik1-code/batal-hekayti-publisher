@@ -1,10 +1,12 @@
 name: publish-daily
 # GitHub cron is UTC only. Slot logic (Africa/Cairo, DST-aware, 13:00/21:00 alternating) lives in publish.py.
 # Runs ~10 min before each possible slot in winter (UTC+2) and summer (UTC+3), plus a late catch-up.
+# Measured 12-14 Dec: only 4 of 12 scheduled runs fired, none near a slot (GitHub delays/drops crons).
+# Fix: try every 30 min across the day; the first run that lands up to 5.5h before the slot waits for it
+# (concurrency keeps one waiting run); later runs see "already published today" and exit in seconds.
 on:
   schedule:
-    - cron: "50 9,10,17,18 * * *"
-    - cron: "40 11,19 * * *"
+    - cron: "*/30 4-21 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +14,7 @@ concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - name: Publish next reel (only at the Cairo slot)
@@ -25,8 +27,12 @@ jobs:
         continue-on-error: true
         env: { IG_TOKEN: "${{ secrets.IG_TOKEN }}" }
         run: python3 scripts/publish.py insights
+      - name: Account snapshot (followers/day)
+        continue-on-error: true
+        env: { IG_TOKEN: "${{ secrets.IG_TOKEN }}", IG_USER_ID: "${{ secrets.IG_USER_ID }}" }
+        run: python3 scripts/publish.py account
       - name: Save log
         if: always()
         run: |
           git config user.name "batal-bot"; git config user.email "batal-bot@users.noreply.github.com"
-          for f in log.json queue.json insights.csv slot.json; do if [ -f "$f" ]; then git add "$f"; fi; done; git diff --cached --quiet || (git commit -m "publish log $(date -u +%FT%H%M)" && git pull --rebase -q && git push)
+          for f in log.json queue.json insights.csv slot.json account.csv; do if [ -f "$f" ]; then git add "$f"; fi; done; git diff --cached --quiet || (git commit -m "publish log $(date -u +%FT%H%M)" && git pull --rebase -q && git push)
