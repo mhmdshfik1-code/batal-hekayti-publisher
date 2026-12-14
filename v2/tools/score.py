@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""مراجع v2 المستقل: checklist بدرجات (من 10) + حكم Gemini اختياري بمعايير مكتوبة.
+الكاتب (Claude) مش هو المراجع: القواعد هنا ثابتة بالكود، والحكم التاني من موديل مختلف (Gemini) ببرومبت المراجع.
+usage: score.py episode.json [--judge]   → يطبع JSON بالدرجات وسبب كل خصم. الحد الأدنى للنشر 8.5.
+"""
+import json, re, sys, os, urllib.request
+
+MIN_SCORE = 8.5
+WPS = 1.53  # كلمة/ثانية للفيديو كله (هوك+كارت نهاية) — متعايرة بالكود من ريلز v1: 197 كلمة في 128.98 ث
+BANNED = {
+    "موسيقى/غُنا": r"موسيق|أغني|اغني|غنّ|غنى |غنت|طبل|إيقاع|ايقاع|لحن|نشيد|أنشود",
+    "نص ديني": r"(^|\s)(آية|آيات)|سورة|حديث شريف|قرآن|مصحف",
+    "سحر/جن": r"سحر|ساحر|جن |جنّ|عفريت|تعويذ",
+    "مؤثر ممنوع": r"لمعة|صرصار",
+    "سياسة": r"رئيس|حكومة|انتخاب|سياس",
+    "علامات تجارية": r"ديزني|باربي|سبايدر|ماكدونالدز|كوكاكولا|بيبسي|آيفون|ايفون|نايك|أديداس|يوتيوبر",
+    "سعر جوه الحلقة": r"\d+ ?(ج|جنيه|د\.ك)|خصم",
+}
+OPEN_END = r"…$|\.\.\.$|؟$|الحلقة الجاية|بكرة|يا ترى|نكمل"
+PARENTS = r"ماما|بابا|تيتا|جدو|خالتو|عمو"
+
+
+def words(t): return len(re.findall(r"\S+", t))
+
+
+def score(ep):
+    lines = [l["text"] for l in ep["lines"]]
+    body = " ".join(lines)
+    allt = body + " " + ep.get("caption", "") + " " + ep.get("hook_text", "")
+    res, fails = [], []
+
+    def item(name, pts, ok, why=""):
+        res.append({"item": name, "max": pts, "got": pts if ok else 0, **({} if ok else {"why": why})})
+
+    for k, rx in BANNED.items():
+        m = re.search(rx, (body + " " + ep.get("hook_text", "")) if k == "سعر جوه الحلقة" else allt)
+        if m: fails.append(f"{k}: «{m.group(0)}»")
+    dur = ep.get("duration_s") or round(words(body + " " + ep.get("cta", "")) / WPS, 1)
+    item("الطول 20–30 ث", 1.5, 20 <= dur <= 30, f"{dur} ث")
+    first = lines[0] if lines else ""
+    hook_ok = words(first) <= 9 and re.search(r"[!؟?]|مش |لأ|ليه", first) and words(ep.get("hook_text", "").replace("<br>", " ")) <= 5
+    item("هوك: أول سطر ≤ 9 كلمات فيه صراع + نص الشاشة ≤ 5 كلمات", 1.5, bool(hook_ok), first)
+    item("الشخصيات الثابتة (عمر وأمل) بالاسم", 1.0, "عمر" in body and "أمل" in body)
+    item("نهاية مفتوحة (آخر سطر قبل الدعوة)", 1.0, bool(re.search(OPEN_END, lines[-1].strip())) if lines else False, lines[-1] if lines else "")
+    item("موقف أهل حقيقي (ماما/بابا…)", 1.0, bool(re.search(PARENTS, body)))
+    item("إيقاع: 4–7 سطور وكل سطر ≤ 14 كلمة", 0.5, 4 <= len(lines) <= 7 and all(words(l) <= 14 for l in lines))
+    cap = ep.get("caption", "")
+    cap_body = cap.split("#")[0].strip()
+    tags = re.findall(r"#\S+", cap)
+    cap_ok = (len(cap_body) <= 220 and len(cap_body.splitlines()[0]) <= 80 and "؟" in cap_body
+              and len(tags) <= 5 and "#صنع_بالذكاء_الاصطناعي" in tags)
+    item("كابشن: ≤ 220 حرف، أول سطر ≤ 80، سؤال للتعليقات، ≤ 5 هاشتاج منهم #صنع_بالذكاء_الاصطناعي", 1.5, cap_ok,
+         f"{len(cap_body)} حرف، {len(tags)} هاشتاج")
+    sfx = ep.get("sfx", [])
+    item("كل مؤثر عليه كارت باسمه", 1.0, all(s.get("card") for s in sfx))
+    cta = ep.get("cta", "")
+    item("دعوة واحدة قصيرة مش كتالوج", 1.0, 0 < words(cta) <= 9)
+    rules = round(sum(r["got"] for r in res), 2)
+    out = {"id": ep.get("id"), "rules_score": rules, "items": res, "duration_s": dur, "hard_fail": fails}
+    final = 0 if fails else rules
+    if "--judge" in sys.argv:
+        j = judge(ep)
+        out["judge"] = j
+        if j.get("score") is not None and not fails:
+            final = round(0.6 * rules + 0.4 * float(j["score"]), 2)
+    out["final"] = final
+    out["pass"] = final >= MIN_SCORE
+    return out
+
+
+JUDGE_PROMPT = """أنت مراجع محتوى مستقل لريلز إنستجرام مصرية للأهل (كوميديا تربية نضيفة، شخصيات ثابتة: عمر 6 سنين وأمل 7 سنين ونونو اليراعة).
+قيّم الحلقة دي من 10 على: (1) الهوك بيوقف الإصبع في أول ثانيتين (2) الموقف مصري وحقيقي الأهل يقولوا «ده ابني بالظبط»
+(3) فيه ضحكة/مفارقة واضحة (4) النهاية المفتوحة بتخلي حد يتابع (5) نضيف تماماً ومن غير موسيقى أو دين أو سحر أو ماركات.
+رجّع JSON بس: {"score": رقم, "weakest": "أضعف نقطة في جملة", "fix": "تعديل واحد محدد"}"""
+
+
+def judge(ep):
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GEMINI_KEY")
+    if not key: return {"score": None, "note": "مش متاح (مفيش GEMINI_API_KEY)"}
+    txt = JUDGE_PROMPT + "\n\n" + json.dumps({k: ep.get(k) for k in ("hook_text", "lines", "cta", "caption")}, ensure_ascii=False)
+    for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+        try:
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                data=json.dumps({"contents": [{"parts": [{"text": txt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}).encode(),
+                headers={"Content-Type": "application/json"})
+            r = json.load(urllib.request.urlopen(req, timeout=60))
+            d = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+            d["model"] = model; return d
+        except Exception as e:
+            err = str(e)[:200]
+    return {"score": None, "note": f"فشل: {err}"}
+
+
+def calibrate(pairs):
+    """pairs = [(عدد الكلمات, الثواني الفعلية)] → كلمة/ثانية."""
+    return round(sum(w for w, _ in pairs) / sum(s for _, s in pairs), 2)
+
+
+if __name__ == "__main__":
+    eps = json.load(open(sys.argv[1], encoding="utf-8"))
+    eps = eps if isinstance(eps, list) else [eps]
+    print(json.dumps([score(e) for e in eps], ensure_ascii=False, indent=1))
