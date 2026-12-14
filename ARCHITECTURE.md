@@ -3,12 +3,12 @@
 Public repo (approved 2026-12-12; scanned: no keys in history). All credentials live only in GitHub Secrets.
 
 ## Flow (one reel per day)
-`publish-daily` (GitHub Actions, UTC crons 09:50/10:50/17:50/18:50 + catch-up 11:40/19:40)
+`publish-daily` (GitHub Actions, cron every 30 min 04:00–21:30 UTC; the first run ≤5.5h before the slot waits for it — GitHub fired only 4/12 crons on 12–14 Dec)
 → `scripts/publish.py publish` decides the Africa/Cairo slot (test 12–25 Dec: 21:00 / 13:00 alternating; then `slot.json`)
 → Instagram Reel (Graph API via Facebook Login, resumable upload, `cover_url` from raw.githubusercontent)
 → Facebook Page video (graph-video, custom `thumb`) — failure never blocks Instagram
 → YouTube Short (`scripts/youtube.py`, Data API v3, `selfDeclaredMadeForKids`, `containsSyntheticMedia`, 16:9 thumbnail) — failure never blocks others; `invalid_grant` fails the job → GitHub email
-→ `verify` (permalink + REELS) → `insights` (views/reach at 24h/72h → `insights.csv`) → commit `log.json`/`queue.json`.
+→ `verify` (permalink + REELS) → `insights` (views/reach/likes/comments/saved/shares/avg watch at 24h/72h → `insights.csv`) → `account` (followers once a day → `account.csv`) → commit `log.json`/`queue.json`.
 
 ## Content
 `queue.json` (status `queued` / `needs_video` / `published`), `media/rNN.mp4`, `media/rNN_cover.jpg`, `media/rNN_cover_youtube.jpg`.

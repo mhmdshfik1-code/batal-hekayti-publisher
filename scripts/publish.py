@@ -22,8 +22,12 @@ from zoneinfo import ZoneInfo
 CAIRO = ZoneInfo("Africa/Cairo")  # handles Egypt DST (2026: Apr 24 – Oct 30)
 EXP_START = dt.date(2026, 12, 12)   # slot experiment: day 0 = 21:00, then alternate 13:00 / 21:00 for 14 days
 EXP_DAYS = 14
-EARLY_MIN, ON_TIME_MIN = 15, 30     # start waiting 15 min before slot; >30 min late = flagged late, not counted
+EARLY_MIN, ON_TIME_MIN = 330, 30    # GitHub cron fires late/skips (measured 4 of 12 runs, 0 near a slot) -> any run up to 5.5h early waits for the slot; >30 min late = not counted
+ACCOUNT = ROOT / "account.csv"
+LATE_MAX_MIN = 120
 INSIGHTS = ROOT / "insights.csv"
+EXTRA_COLS = ["likes", "comments", "saved", "shares", "total_interactions", "ig_reels_avg_watch_time"]
+EXTRA_METRICS = ",".join(["views", "reach"] + EXTRA_COLS)
 REPO = os.environ.get("GITHUB_REPOSITORY", "mhmdshfik1-code/batal-hekayti-publisher")
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"  # repo is public → covers are reachable by Meta
 DRY = "--dry-run" in sys.argv
@@ -186,6 +190,8 @@ def cmd_publish():
         if mins < -EARLY_MIN:
             print(f"not slot time yet (slot {hour}:00 Cairo, now {now:%H:%M})"); return
         # slot passed and nothing published today -> publish late (flagged, not counted) so no day stays empty
+        if mins > LATE_MAX_MIN:  # posting near midnight wastes the reel; it stays queued for the next slot
+            print(f"slot {hour}:00 missed by {mins:.0f} min (> {LATE_MAX_MIN}) — keep queued for next slot"); return
         if mins < 0:
             time.sleep(-mins * 60); now = dt.datetime.now(CAIRO); mins = (now - slot).total_seconds() / 60
     due = [i for i in q if i.get("status") == "queued" and i["date"] <= today]
@@ -269,16 +275,42 @@ def cmd_insights():
             if age_h >= h and not r[f"views_{h}h"]:
                 tok = tok or token()
                 try:
-                    d = http("GET", f"{API}/{e['media_id']}/insights", {"metric": "views,reach", "access_token": tok})
-                    vals = {m["name"]: m["values"][0]["value"] for m in d.get("data", [])}
+                    vals = {}
+                    for metric in (EXTRA_METRICS, "views,reach"):  # extra set first; fall back if Meta rejects one
+                        try:
+                            d = http("GET", f"{API}/{e['media_id']}/insights", {"metric": metric, "access_token": tok})
+                            vals = {m["name"]: m["values"][0]["value"] for m in d.get("data", [])}; break
+                        except RuntimeError as ex2:
+                            print(f"insights {e['id']} metric set failed ({metric[:30]}…): {str(ex2)[:200]}")
+                    if not vals: raise RuntimeError("no metrics")
                     r[f"views_{h}h"], r[f"reach_{h}h"] = vals.get("views", ""), vals.get("reach", "")
+                    for k in EXTRA_COLS: r[f"{k}_{h}h"] = vals.get(k, "")
                     r[f"read_{h}h_at"] = now.isoformat(timespec="minutes")
                 except RuntimeError as ex:
                     print(f"insights {e['id']} {h}h failed: {ex}")
-    cols = ["reel", "media_id", "slot", "date", "counted", "views_24h", "reach_24h", "views_72h", "reach_72h", "read_24h_at", "read_72h_at"]
+    cols = ["reel", "media_id", "slot", "date", "counted", "views_24h", "reach_24h", "views_72h", "reach_72h", "read_24h_at", "read_72h_at"] \
+        + [f"{k}_{h}h" for h in (24, 72) for k in EXTRA_COLS]
     with INSIGHTS.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, cols, extrasaction="ignore"); w.writeheader()
         for r in rows.values(): w.writerow({c: r.get(c, "") for c in cols})
+
+
+def cmd_account():
+    """daily account snapshot (followers, media count) -> account.csv; new followers/day = diff between rows."""
+    import csv
+    if not os.environ.get("IG_TOKEN", "").strip(): return
+    today = dt.datetime.now(CAIRO).date().isoformat()
+    if ACCOUNT.exists() and any(l.startswith(today + ",") for l in ACCOUNT.read_text(encoding="utf-8").splitlines()):
+        print("account snapshot already taken today"); return
+    tok = token(); uid = ig_user_id(tok)
+    d = http("GET", f"{API}/{uid}", {"fields": "followers_count,follows_count,media_count", "access_token": tok})
+    today = dt.datetime.now(CAIRO).date().isoformat()
+    rows = list(csv.DictReader(ACCOUNT.open(encoding="utf-8"))) if ACCOUNT.exists() else []
+    rows = [r for r in rows if r["date"] != today] + [{"date": today, "at": dt.datetime.utcnow().isoformat(timespec="minutes"),
+        "followers": d.get("followers_count", ""), "media": d.get("media_count", "")}]
+    with ACCOUNT.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, ["date", "at", "followers", "media"]); w.writeheader(); w.writerows(rows)
+    print("account", rows[-1])
 
 
 def cmd_decide():
@@ -309,4 +341,4 @@ def cmd_refresh():
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    {"publish": cmd_publish, "verify": cmd_verify, "refresh": cmd_refresh, "insights": cmd_insights, "decide": cmd_decide}[args[0] if args else "publish"]()
+    {"publish": cmd_publish, "verify": cmd_verify, "refresh": cmd_refresh, "insights": cmd_insights, "decide": cmd_decide, "account": cmd_account}[args[0] if args else "publish"]()
