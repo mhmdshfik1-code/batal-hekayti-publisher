@@ -1,3 +1,4 @@
-reel,media_id,slot,date,counted,views_24h,reach_24h,views_72h,reach_72h,read_24h_at,read_72h_at
-r01,17960216631316210,21:00,2026-12-12,True,119,106,,,2026-12-14T01:24,
-r02,18108615710373341,13:00,2026-12-13,False,,,,,,
+reel,media_id,slot,date,counted,views_24h,reach_24h,views_72h,reach_72h,read_24h_at,read_72h_at,likes_24h,comments_24h,saved_24h,shares_24h,total_interactions_24h,ig_reels_avg_watch_time_24h,likes_72h,comments_72h,saved_72h,shares_72h,total_interactions_72h,ig_reels_avg_watch_time_72h
+r01,17960216631316210,21:00,2026-12-12,True,119,106,,,2026-12-14T01:24,,,,,,,,,,,,,
+r02,18108615710373341,13:00,2026-12-13,False,1082,1002,,,2026-12-15T11:47,,6,0,2,0,8,7436,,,,,,
+r03,18151312744583323,13:00,2026-12-15,False,,,,,,,,,,,,,,,,,,
