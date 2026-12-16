@@ -12,10 +12,10 @@
     "text": "ماما قالت: خلاص، احكوا انتو المرة دي."
    },
    {
-    "text": "عمر بدأ: كان يا ما كان، ولد اسمه عمر… أشطر ولد!"
+    "text": "كان يا ما كان، ولد اسمه عمر… أشطر ولد!"
    },
    {
-    "text": "أمل قاطعته: وأخته أمل أشطر منه!"
+    "text": "وأخته أمل أشطر منه!"
    },
    {
     "text": "ونونو نوّرت وقالت: وأنا فين في الحكاية؟"
@@ -51,7 +51,8 @@
     "omar amal nonu",
     "the glowing firefly Nonu hovering between the two surprised siblings on a bed, bedroom at night"
    ]
-  ]
+  ],
+  "duration_s": 28.51
  },
  {
   "id": "ep02",
@@ -105,7 +106,8 @@
     "amal",
     "hugging a closed plain notebook protectively and squinting suspiciously at a sleeping baby in a crib, nursery"
    ]
-  ]
+  ],
+  "duration_s": 24.63
  },
  {
   "id": "ep03",
@@ -159,6 +161,7 @@
     "omar amal",
     "Omar proudly wearing a blue jacket with a big grin while Amal winks behind him, front door of a home"
    ]
-  ]
+  ],
+  "duration_s": 29.34
  }
 ]
