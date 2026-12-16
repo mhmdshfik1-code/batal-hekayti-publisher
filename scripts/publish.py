@@ -178,6 +178,17 @@ def slot_for(day):
     return cfg["hour"], False
 
 
+def published_elsewhere(today):
+    """re-read log.json from origin right before posting (16/12: two runs waited in parallel and r04 went out twice)."""
+    import subprocess
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, check=True, timeout=60)
+        remote = json.loads(subprocess.check_output(["git", "show", "origin/main:log.json"], cwd=ROOT, timeout=30))
+    except Exception as e:
+        print("::warning::could not re-check remote log:", e); return False
+    return any(e.get("date") == today and e.get("ok") for e in remote)
+
+
 def cmd_publish():
     q, log = load(QUEUE, []), load(LOG, [])
     now = dt.datetime.now(CAIRO); today = now.date().isoformat()
@@ -194,6 +205,8 @@ def cmd_publish():
             print(f"slot {hour}:00 missed by {mins:.0f} min (> {LATE_MAX_MIN}) — keep queued for next slot"); return
         if mins < 0:
             time.sleep(-mins * 60); now = dt.datetime.now(CAIRO); mins = (now - slot).total_seconds() / 60
+    if published_elsewhere(today):  # another run (late GitHub cron + dispatch) may have posted while we waited
+        print("already published today by another run:", today); return
     due = [i for i in q if i.get("status") == "queued" and i["date"] <= today]
     if not due:
         print("nothing due — QUEUE EMPTY?" if not any(i.get("status") == "queued" for i in q) else "nothing due today")
