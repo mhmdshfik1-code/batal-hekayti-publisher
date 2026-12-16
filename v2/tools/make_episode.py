@@ -33,9 +33,9 @@ t+=1.0; SEG.append(('end',None,a,t)); T=t
 SFX=[]
 for k,s in enumerate(SEG):
     if k and CFG.get('page_flip',False): SFX.append((s[2]-0.1,'تقليب_ورق',0.4))
-for sc,n,v,off,*_ in CFG['sfx']:
+for sc,n,v,off,*_ in [x for x in CFG['sfx'] if 'gasp' not in x[1]]:
     st=[x for x in VO if x[1]==sc-1][0][0]; SFX.append((st+off,n,v))
-SFX.append((SEG[-1][2]+0.4,'sfx2/cheer.wav',0.5))
+if CFG.get('end_cheer'): SFX.append((SEG[-1][2]+0.4,'sfx2/cheer.wav',0.5))  # 16/12 محمد: الهتاف بيتسمع صرخة ⇒ مقفول
 CARDS=[]
 for j,x in enumerate(CFG['sfx']):
     if len(x)>4 and x[4]:
@@ -132,7 +132,7 @@ for n in range(int(T*FPS)): p.stdin.write(frame(n/FPS).tobytes())
 p.stdin.close(); p.wait()
 SF=f'{HERE}/sfx/'; ins=[]; fl=[]
 for i,(a,n,v) in enumerate(SFX):
-    ins+=['-i',(f'{HERE}/{n}' if '/' in n else SF+n+'.mp3')]; ms=int(max(0,a)*1000); fl.append(f'[{i+1}]volume={v},adelay={ms}|{ms}[s{i}]')
+    ins+=['-i',(n if n.startswith('/') else f'{HERE}/{n}' if '/' in n else SF+n+'.mp3')]; ms=int(max(0,a)*1000); fl.append(f'[{i+1}]volume={v},adelay={ms}|{ms}[s{i}]')
 k=len(SFX)
 for j,(a,i) in enumerate(VO):
     ins+=['-i',f'{D}/lines_fast/{i:02d}.wav']; ms=int(a*1000); fl.append(f'[{k+j+1}]aresample=48000,adelay={ms}|{ms}[v{j}]')

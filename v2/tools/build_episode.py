@@ -4,7 +4,8 @@ usage: build_episode.py EPISODES.json EP_ID [prep|images|tts|render|all]
 البيئة: CF_ACCOUNT CF_TOKEN GEMINI_API_KEY (متغيرات بس). الشغل كله في /mnt/project-files/بطل_حكايتي/v2/حلقات/EP_ID."""
 import json, os, sys, subprocess, shutil, glob
 BASE = "/mnt/project-files/بطل_حكايتي"; CODE = f"{BASE}/استوديو/الكود"; HERE = os.path.dirname(os.path.abspath(__file__))
-SFX = {"gasp": "sfx2/gasp.wav", "cheer": "sfx2/cheer.wav", "steps": "sfx2/steps.wav"}
+V2SFX = "/mnt/project-files/بطل_حكايتي/v2/sfx"  # مكتبة v2 (sfx_lib.py). الشهقة والهتاف اتشالوا 16/12 بطلب محمد
+SFX = {k: f"{V2SFX}/{k}.wav" for k in ("whoosh", "boing", "scratch", "pop", "bonk", "zip")}
 END = {"h": "حكاية باسم طفلك؟", "sub": "عمر وأمل بيستنوه<br>في حكايته هو", "btn": "ابعتلنا في الرسايل", "off": "",
        "small": "@batal.hekayti · الرسم والراوية بالذكاء الاصطناعي · من غير موسيقى"}
 
