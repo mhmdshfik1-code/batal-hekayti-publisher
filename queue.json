@@ -144,5 +144,38 @@
   "status": "needs_video",
   "cover": "media/r14_cover.jpg",
   "cover_youtube": "media/r14_cover_youtube.jpg"
+ },
+ {
+  "id": "v2_ep01",
+  "date": "2026-12-19",
+  "variant": "v2",
+  "title": "v2_ep01_الحكاية الرابعة",
+  "video": "media/v2_ep01.mp4",
+  "caption": "مين عنده عمر بيطلب حكاية رابعة كل ليلة؟ 😅\nالحلقة الجاية: نونو هتحكي.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "queued",
+  "cover": "media/v2_ep01_cover.jpg",
+  "cover_youtube": "media/v2_ep01_cover_youtube.jpg"
+ },
+ {
+  "id": "v2_ep02",
+  "date": "2026-12-23",
+  "variant": "v2",
+  "title": "v2_ep02_البيبي الجديد",
+  "video": "media/v2_ep02.mp4",
+  "caption": "أول ما البيبي جه، مين في بيتكم اتقمص؟ 👶\nالحلقة الجاية: الكراسة.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "queued",
+  "cover": "media/v2_ep02_cover.jpg",
+  "cover_youtube": "media/v2_ep02_cover_youtube.jpg"
+ },
+ {
+  "id": "v2_ep03",
+  "date": "2026-12-27",
+  "variant": "v2",
+  "title": "v2_ep03_يوم «لأ»",
+  "video": "media/v2_ep03.mp4",
+  "caption": "لو عندك طفل كلمته المفضلة «لأ»… جربتوا خطة الاختيار؟ 🧥\nالحلقة الجاية: عمر يكشف الخدعة.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "queued",
+  "cover": "media/v2_ep03_cover.jpg",
+  "cover_youtube": "media/v2_ep03_cover_youtube.jpg"
  }
 ]
