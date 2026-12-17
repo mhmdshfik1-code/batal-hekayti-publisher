@@ -211,6 +211,8 @@ def cmd_publish():
     if not due:
         print("nothing due — QUEUE EMPTY?" if not any(i.get("status") == "queued" for i in q) else "nothing due today")
         return
+    # A/B days are fixed: a v2 item on its own date goes first even if v1 is a day behind (v1 just shifts a day)
+    due.sort(key=lambda i: 0 if i.get("variant") == "v2" and i["date"] == today else 1)
     item = due[0]
     left = sum(1 for i in q if i.get("status") == "queued") - 1
     if DRY:
