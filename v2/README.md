@@ -50,6 +50,6 @@ v1 زي ما هو: ملفاته (`scripts/`, `media/`, `queue.json`) ومواع�
 ## التشغيل
 ```
 python3 v2/tools/score.py v2/episodes/pilot_ep01-03.json --judge   # GEMINI_API_KEY من البيئة
-python3 v2/tools/ab.py plan 2026-12-17
+python3 v2/tools/ab.py plan 2026-12-18
 python3 v2/tools/ab.py compare .
 ```

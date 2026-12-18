@@ -12,10 +12,10 @@
     "text": "ماما قالت: خلاص، احكوا انتو المرة دي."
    },
    {
-    "text": "عمر بدأ: كان يا ما كان، ولد اسمه عمر… أشطر ولد!"
+    "text": "كان يا ما كان، ولد اسمه عمر… أشطر ولد!"
    },
    {
-    "text": "أمل قاطعته: وأخته أمل أشطر منه!"
+    "text": "وأخته أمل أشطر منه!"
    },
    {
     "text": "ونونو نوّرت وقالت: وأنا فين في الحكاية؟"
@@ -24,7 +24,7 @@
   "cta": "حكاية باسم طفلك؟ ابعتلنا في الرسايل.",
   "sfx": [
    {
-    "at": 4,
+    "at": 5,
     "name": "بوب",
     "card": "✨ نونو نوّرت"
    }
@@ -33,21 +33,26 @@
   "scenes": [
    [
     "omar",
-    "sitting up in bed wide awake, pleading face, cozy bedroom at night with a warm lamp"
+    "sitting up in bed wide awake with a pleading face and clasped hands, cozy bedroom at night with a warm lamp"
    ],
    [
     "omar amal",
-    "the two siblings sitting on a bed facing each other, Omar telling a story with big hand gestures"
+    "the two siblings sitting on a bed looking at each other in surprise, bedroom at night with a warm lamp"
+   ],
+   [
+    "omar",
+    "kneeling on the bed telling a story with big proud hand gestures, bedroom at night"
    ],
    [
     "amal",
-    "interrupting with a raised finger and a proud smile, bedroom at night"
+    "interrupting with a raised finger and a proud cheeky smile, sitting on a bed at night"
    ],
    [
     "omar amal nonu",
-    "the glowing firefly Nonu hovering between the two surprised siblings, bedroom at night"
+    "the glowing firefly Nonu hovering between the two surprised siblings on a bed, bedroom at night"
    ]
-  ]
+  ],
+  "duration_s": 28.51
  },
  {
   "id": "ep02",
@@ -75,15 +80,19 @@
   "sfx": [
    {
     "at": 3,
-    "name": "gasp",
-    "card": "😮 شهقة"
+    "name": "scratch",
+    "card": "⏹️ إيه ده؟!"
    }
   ],
   "caption": "أول ما البيبي جه، مين في بيتكم اتقمص؟ 👶\nالحلقة الجاية: الكراسة.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "scenes": [
    [
     "amal",
-    "sitting in a corner hugging her knees with a sulky pout, living room"
+    "sitting in a corner of a living room hugging her knees with a sulky pout"
+   ],
+   [
+    "amal",
+    "peeking from a doorway with a jealous pout at a baby crib in a sunny nursery"
    ],
    [
     "omar amal",
@@ -91,13 +100,14 @@
    ],
    [
     "amal",
-    "a tiny baby's hand holding Amal's finger, Amal surprised and smiling, close-up"
+    "leaning over a baby crib with a surprised happy smile, looking down at a tiny sleeping baby wrapped in a soft blanket, sunny nursery"
    ],
    [
     "amal",
-    "Amal smiling softly at a sleeping baby in a crib, nursery with daylight"
+    "hugging a closed plain notebook protectively and squinting suspiciously at a sleeping baby in a crib, nursery"
    ]
-  ]
+  ],
+  "duration_s": 24.63
  },
  {
   "id": "ep03",
@@ -124,9 +134,9 @@
   "cta": "حكاية باسم طفلك؟ ابعتلنا في الرسايل.",
   "sfx": [
    {
-    "at": 1,
-    "name": "كليك",
-    "card": "🙅 لأ!"
+    "at": 2,
+    "name": "boing",
+    "card": "🌀 لأ!"
    }
   ],
   "caption": "لو عندك طفل كلمته المفضلة «لأ»… جربتوا خطة الاختيار؟ 🧥\nالحلقة الجاية: عمر يكشف الخدعة.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
@@ -136,17 +146,22 @@
     "standing with arms crossed and a stubborn frown in a hallway"
    ],
    [
+    "omar",
+    "shaking his head with both hands up saying no, living room with toys on the floor"
+   ],
+   [
     "amal",
-    "holding up a blue jacket and a red jacket with a clever smile, hallway"
+    "holding up a blue jacket in one hand and a red jacket in the other with a clever smile, hallway"
    ],
    [
     "omar",
-    "thinking hard with a finger on his chin, looking at two jackets"
+    "thinking hard with a finger on his chin, looking at two jackets, hallway"
    ],
    [
-    "omar",
-    "proudly wearing a blue jacket, big grin, front door of a home"
+    "omar amal",
+    "Omar proudly wearing a blue jacket with a big grin while Amal winks behind him, front door of a home"
    ]
-  ]
+  ],
+  "duration_s": 29.34
  }
 ]

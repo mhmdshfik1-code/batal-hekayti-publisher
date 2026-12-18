@@ -39,4 +39,8 @@ jobs:
         if: always()
         run: |
           git config user.name "batal-bot"; git config user.email "batal-bot@users.noreply.github.com"
+<<<<<<< HEAD
           for f in log.json queue.json insights.csv slot.json account.csv stats.csv; do if [ -f "$f" ]; then git add "$f"; fi; done; git diff --cached --quiet || (git commit -m "publish log $(date -u +%FT%H%M)" && git pull --rebase -q && git push)
+=======
+          for f in log.json queue.json insights.csv slot.json account.csv; do if [ -f "$f" ]; then git add "$f"; fi; done; git diff --cached --quiet || (git commit -m "publish log $(date -u +%FT%H%M)" && (git pull --rebase -q -X theirs || (git rebase --abort; git pull --no-rebase -q -X ours --no-edit)) && git push)
+>>>>>>> origin/main
