@@ -354,6 +354,93 @@ def cmd_refresh():
     print("token refreshed, valid days:", days)
 
 
+STATS = ROOT / "stats.csv"
+STATS_COLS = ["platform", "reel", "post_id", "date", "read_at", "age_h", "views", "reach", "likes", "comments",
+              "saved", "shares", "avg_watch_ms", "source", "error"]
+
+
+def _fb_stats(vid, ptok):
+    """Facebook Page reel/video: insights per metric (one bad metric never kills the rest) -> public counts fallback."""
+    v, src = {}, []
+    for name, key in (("blue_reels_play_count", "views"), ("fb_reels_total_plays", "views"), ("total_video_views", "views"),
+                      ("post_impressions_unique", "reach"), ("total_video_impressions_unique", "reach"),
+                      ("post_video_avg_time_watched", "avg_watch_ms"), ("total_video_avg_time_watched", "avg_watch_ms")):
+        if v.get(key) not in (None, ""): continue
+        try:
+            d = http("GET", f"{API}/{vid}/video_insights", {"metric": name, "access_token": ptok})
+            vals = [m["values"][0]["value"] for m in d.get("data", []) if m.get("values")]
+            if vals and not isinstance(vals[0], dict): v[key] = vals[0]; src.append(name)
+        except RuntimeError:
+            pass
+    try:  # bonus/fallback 2: public counts
+        d = http("GET", f"{API}/{vid}", {"fields": "likes.summary(true).limit(0),comments.summary(true).limit(0),views", "access_token": ptok})
+        v["likes"] = d.get("likes", {}).get("summary", {}).get("total_count", "")
+        v["comments"] = d.get("comments", {}).get("summary", {}).get("total_count", "")
+        if v.get("views") in (None, "") and d.get("views") is not None: v["views"] = d["views"]; src.append("public_views")
+        src.append("public_counts")
+    except RuntimeError as e:
+        v["error"] = str(e)[:150]
+    v["source"] = "+".join(src); return v
+
+
+def _yt_stats(ids):
+    """YouTube: Data API statistics (views/likes/comments). Needs youtube.readonly in YT_REFRESH_TOKEN or YT_API_KEY.
+    The current token is upload-only -> expect 403; recorded as error, never fails the job."""
+    out = {}
+    try:
+        q = {"part": "statistics", "id": ",".join(ids)}
+        hdr = {}
+        if os.environ.get("YT_API_KEY"):
+            q["key"] = os.environ["YT_API_KEY"]
+        else:
+            sys.path.insert(0, str(ROOT / "scripts")); import youtube
+            hdr = {"Authorization": f"Bearer {youtube.access_token()}"}
+        d = http("GET", "https://www.googleapis.com/youtube/v3/videos", q, headers=hdr)
+        for it in d.get("items", []):
+            st = it.get("statistics", {})
+            out[it["id"]] = {"views": st.get("viewCount", ""), "likes": st.get("likeCount", ""),
+                             "comments": st.get("commentCount", ""), "source": "data_api"}
+    except Exception as e:
+        for i in ids: out[i] = {"error": str(e)[:150], "source": "none"}
+    return out
+
+
+def cmd_stats():
+    """Facebook + YouTube numbers for posts >=72h old (one snapshot each) -> stats.csv. Instagram stays in insights.csv.
+    Used by scripts/success_repeat.py (weekly «النجاح يتعاد»)."""
+    import csv
+    log = load(LOG, []); now = dt.datetime.utcnow()
+    rows = {}
+    if STATS.exists():
+        for r in csv.DictReader(STATS.open(encoding="utf-8")): rows[(r["platform"], r["post_id"])] = r
+    todo_fb, todo_yt = [], []
+    for e in log:
+        if not e.get("ok"): continue
+        age_h = (now - dt.datetime.fromisoformat(e["at"].rstrip("Z"))).total_seconds() / 3600
+        if age_h < 72: continue
+        for plat, key in (("facebook", "fb_video_id"), ("youtube", "yt_id")):
+            pid = e.get(key)
+            if not pid: continue
+            old = rows.get((plat, pid))
+            if old and old.get("views") not in ("", None): continue  # one 72h+ snapshot per post
+            (todo_fb if plat == "facebook" else todo_yt).append((e, pid, round(age_h)))
+    if todo_fb and os.environ.get("IG_TOKEN", "").strip():
+        token()
+        for e, pid, age in todo_fb:
+            v = _fb_stats(pid, PAGE.get("token") or os.environ["IG_TOKEN"])
+            rows[("facebook", pid)] = {"platform": "facebook", "reel": e["id"], "post_id": pid, "date": e["date"],
+                                       "read_at": now.isoformat(timespec="minutes"), "age_h": age, **v}
+    if todo_yt and (os.environ.get("YT_REFRESH_TOKEN") or os.environ.get("YT_API_KEY")):
+        got = _yt_stats([pid for _, pid, _ in todo_yt])
+        for e, pid, age in todo_yt:
+            rows[("youtube", pid)] = {"platform": "youtube", "reel": e["id"], "post_id": pid, "date": e["date"],
+                                      "read_at": now.isoformat(timespec="minutes"), "age_h": age, **got.get(pid, {})}
+    with STATS.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, STATS_COLS, extrasaction="ignore"); w.writeheader()
+        for r in rows.values(): w.writerow({c: r.get(c, "") for c in STATS_COLS})
+    print("stats rows:", len(rows), "| new fb:", len(todo_fb), "| new yt:", len(todo_yt))
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    {"publish": cmd_publish, "verify": cmd_verify, "refresh": cmd_refresh, "insights": cmd_insights, "decide": cmd_decide, "account": cmd_account}[args[0] if args else "publish"]()
+    {"publish": cmd_publish, "verify": cmd_verify, "refresh": cmd_refresh, "insights": cmd_insights, "decide": cmd_decide, "account": cmd_account, "stats": cmd_stats}[args[0] if args else "publish"]()
