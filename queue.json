@@ -164,9 +164,12 @@
   "title": "v2_ep01_الحكاية الرابعة",
   "video": "media/v2_ep01.mp4",
   "caption": "مين عنده عمر بيطلب حكاية رابعة كل ليلة؟ 😅\nالحلقة الجاية: نونو هتحكي.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
-  "status": "queued",
+  "status": "published",
   "cover": "media/v2_ep01_cover.jpg",
-  "cover_youtube": "media/v2_ep01_cover_youtube.jpg"
+  "cover_youtube": "media/v2_ep01_cover_youtube.jpg",
+  "ig_mode": "url_cover",
+  "permalink": "https://www.instagram.com/reel/DhLmplmzVqI/",
+  "fb_permalink": "https://www.facebook.com/reel/1572132131405035/"
  },
  {
   "id": "v2_ep02",
