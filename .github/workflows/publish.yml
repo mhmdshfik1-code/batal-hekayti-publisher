@@ -31,8 +31,12 @@ jobs:
         continue-on-error: true
         env: { IG_TOKEN: "${{ secrets.IG_TOKEN }}", IG_USER_ID: "${{ secrets.IG_USER_ID }}" }
         run: python3 scripts/publish.py account
+      - name: Facebook + YouTube stats (72h, for weekly «النجاح يتعاد»)
+        continue-on-error: true
+        env: { IG_TOKEN: "${{ secrets.IG_TOKEN }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}", YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: python3 scripts/publish.py stats
       - name: Save log
         if: always()
         run: |
           git config user.name "batal-bot"; git config user.email "batal-bot@users.noreply.github.com"
-          for f in log.json queue.json insights.csv slot.json account.csv; do if [ -f "$f" ]; then git add "$f"; fi; done; git diff --cached --quiet || (git commit -m "publish log $(date -u +%FT%H%M)" && (git pull --rebase -q -X theirs || (git rebase --abort; git pull --no-rebase -q -X ours --no-edit)) && git push)
+          for f in log.json queue.json insights.csv slot.json account.csv stats.csv; do if [ -f "$f" ]; then git add "$f"; fi; done; git diff --cached --quiet || (git commit -m "publish log $(date -u +%FT%H%M)" && (git pull --rebase -q -X theirs || (git rebase --abort; git pull --no-rebase -q -X ours --no-edit)) && git push)
