@@ -1,0 +1,42 @@
+platform,reel,post_id,date,read_at,age_h,views,reach,likes,comments,saved,shares,avg_watch_ms,source,error
+facebook,r01,1201224265566537,2026-12-12,2026-12-24T22:47,292,16,,8,0,,,,public_views+public_counts,
+facebook,r02,3021374558229071,2026-12-13,2026-12-24T22:47,270,6,,0,0,,,,public_views+public_counts,
+facebook,r03,1419116413412672,2026-12-15,2026-12-24T22:47,227,2,,0,0,,,,public_views+public_counts,
+facebook,r04,1185546034123576,2026-12-16,2026-12-24T22:47,196,4,,0,0,,,,public_views+public_counts,
+facebook,r05,1425821692962109,2026-12-17,2026-12-24T22:47,180,1,,0,0,,,,public_views+public_counts,
+facebook,r06,2259112491691113,2026-12-18,2026-12-24T22:47,148,1,,0,0,,,,public_views+public_counts,
+facebook,r07,2588386198308568,2026-12-19,2026-12-24T22:47,132,4,,0,0,,,,public_views+public_counts,
+facebook,v2_ep01,1572132131405035,2026-12-20,2026-12-24T22:47,100,2,,0,0,,,,public_views+public_counts,
+facebook,r08,1468648395427935,2026-12-21,2026-12-24T22:47,84,2,,1,0,,,,public_views+public_counts,
+youtube,r02,Q0dP8Uhtm_4,2026-12-13,2026-12-24T22:47,270,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
+youtube,r03,ipYthSz1cqA,2026-12-15,2026-12-24T22:47,227,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
+youtube,r04,TwLj_VQm3LI,2026-12-16,2026-12-24T22:47,196,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
+youtube,r05,cIIrrTB1njw,2026-12-17,2026-12-24T22:47,180,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
+youtube,r06,8ujkcYz7fQg,2026-12-18,2026-12-24T22:47,148,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
+youtube,r07,TI7pxV-xgJI,2026-12-19,2026-12-24T22:47,132,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
+youtube,v2_ep01,M1yMBzLY1KA,2026-12-20,2026-12-24T22:47,100,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
+youtube,r08,IMPxIvIy-Fo,2026-12-21,2026-12-24T22:47,84,,,,,,,,none,"GET https://www.googleapis.com/youtube/v3/videos -> 403: {
+  ""error"": {
+    ""code"": 403,
+    ""message"": ""Request had insufficient authentication scope"
