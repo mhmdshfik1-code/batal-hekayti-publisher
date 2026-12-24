@@ -187,9 +187,12 @@
   "title": "v2_ep02_البيبي الجديد",
   "video": "media/v2_ep02.mp4",
   "caption": "أول ما البيبي جه، مين في بيتكم اتقمص؟ 👶\nالحلقة الجاية: الكراسة.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
-  "status": "queued",
+  "status": "published",
   "cover": "media/v2_ep02_cover.jpg",
-  "cover_youtube": "media/v2_ep02_cover_youtube.jpg"
+  "cover_youtube": "media/v2_ep02_cover_youtube.jpg",
+  "ig_mode": "url_cover",
+  "permalink": "https://www.instagram.com/reel/DhV51FXxWDd/",
+  "fb_permalink": "https://www.facebook.com/reel/1738149674349958/"
  },
  {
   "id": "v2_ep03",
