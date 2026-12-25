@@ -207,5 +207,47 @@
   "status": "queued",
   "cover": "media/v2_ep03_cover.jpg",
   "cover_youtube": "media/v2_ep03_cover_youtube.jpg"
+ },
+ {
+  "id": "nv_r04a",
+  "date": "2026-12-29",
+  "variant": "repeat",
+  "variant_of": "r04",
+  "variant_kind": "a_new_hook",
+  "title": "nv_r04a_قولي أهلاً",
+  "video": "media/nv_r04a.mp4",
+  "caption": "مين عنده عيل بيستخبى أول ما الضيوف يدخلوا؟ 🙈\nالحلقة الجاية: الصوت العالي.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "needs_video",
+  "cover": "media/nv_r04a_cover.jpg",
+  "cover_youtube": "media/nv_r04a_cover_youtube.jpg",
+  "script": "v2/episodes/variants_2026-12-25.json"
+ },
+ {
+  "id": "nv_r04b",
+  "date": "2026-12-31",
+  "variant": "repeat",
+  "variant_of": "r04",
+  "variant_kind": "b_same_template_new_topic",
+  "title": "nv_r04b_قطة الجيران",
+  "video": "media/nv_r04b.mp4",
+  "caption": "قطة صغيرة… ورعب كبير 😹 مين في بيتكم بيخاف من القطط؟\nالحلقة الجاية: القطة رجعت.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "needs_video",
+  "cover": "media/nv_r04b_cover.jpg",
+  "cover_youtube": "media/nv_r04b_cover_youtube.jpg",
+  "script": "v2/episodes/variants_2026-12-25.json"
+ },
+ {
+  "id": "nv_r04c",
+  "date": "2027-01-02",
+  "variant": "repeat",
+  "variant_of": "r04",
+  "variant_kind": "c_other_character_place",
+  "title": "nv_r04c_أول يوم في النادي",
+  "video": "media/nv_r04c.mp4",
+  "caption": "أول يوم في مكان جديد وطفلك لازق فيكي؟ 🫣 احكيلنا في التعليقات.\nالحلقة الجاية: تاني يوم.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "needs_video",
+  "cover": "media/nv_r04c_cover.jpg",
+  "cover_youtube": "media/nv_r04c_cover_youtube.jpg",
+  "script": "v2/episodes/variants_2026-12-25.json"
  }
 ]
