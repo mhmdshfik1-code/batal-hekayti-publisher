@@ -1,0 +1,191 @@
+[
+ {
+  "id": "nv_r04a",
+  "title": "قولي أهلاً",
+  "variant_of": "r04",
+  "variant_kind": "a_new_hook",
+  "topic_from": "v1_r04",
+  "hook_text": "قولي<br>أهلاً!",
+  "lines": [
+   {
+    "text": "قولي أهلاً لطنط… أمل اختفت!"
+   },
+   {
+    "text": "طفلك كده؟ ابعتلنا اسمه."
+   },
+   {
+    "text": "استخبت ورا ماما وغمّضت عينيها."
+   },
+   {
+    "text": "عمر همس: لو مش شايفاهم، هم كمان مش شايفينك؟"
+   },
+   {
+    "text": "أمل فتحت عين واحدة… وقالت أهلاً بصوت صغير خالص!"
+   },
+   {
+    "text": "يا ترى هتقولها بصوت عالي المرة الجاية؟"
+   }
+  ],
+  "cta": "حكاية باسم طفلك؟ ابعتلنا في الرسايل.",
+  "sfx": [
+   {
+    "at": 1,
+    "name": "whoosh",
+    "card": "💨 فين راحت؟!"
+   }
+  ],
+  "caption": "مين عنده عيل بيستخبى أول ما الضيوف يدخلوا؟ 🙈\nالحلقة الجاية: الصوت العالي.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   [
+    "amal",
+    "hiding behind a long living room curtain, only her eyes peeking out shyly"
+   ],
+   [
+    "amal",
+    "peeking from behind a living room curtain toward the viewer with a shy small smile"
+   ],
+   [
+    "amal",
+    "standing behind a sofa covering her eyes with both hands, cosy living room"
+   ],
+   [
+    "omar amal",
+    "Omar whispering into Amal's ear while Amal covers her eyes with her hands, living room"
+   ],
+   [
+    "amal",
+    "opening one eye and giving a tiny shy wave, cosy living room"
+   ],
+   [
+    "amal",
+    "smiling proudly with pink cheeks, hands clasped, cosy living room"
+   ]
+  ]
+ },
+ {
+  "id": "nv_r04b",
+  "title": "قطة الجيران",
+  "variant_of": "r04",
+  "variant_kind": "b_same_template_new_topic",
+  "topic_from": "v1_r04",
+  "hook_text": "دي<br>نمر!",
+  "lines": [
+   {
+    "text": "عمر شاف قطة الجيران… وطار!"
+   },
+   {
+    "text": "طفلك كده؟ ابعتلنا اسمه."
+   },
+   {
+    "text": "وقف على الكنبة: يا ماما، دي نمر!"
+   },
+   {
+    "text": "أمل قالت: هي خايفة منك أكتر… بص ديلها!"
+   },
+   {
+    "text": "عمر نزل خطوة… ومد صباع واحد بس."
+   },
+   {
+    "text": "القطة قالت مياو… يا ترى هيجري ولا هيضحك؟"
+   }
+  ],
+  "cta": "حكاية باسم طفلك؟ ابعتلنا في الرسايل.",
+  "sfx": [
+   {
+    "at": 1,
+    "name": "boing",
+    "card": "🦘 طار!"
+   }
+  ],
+  "caption": "قطة صغيرة… ورعب كبير 😹 مين في بيتكم بيخاف من القطط؟\nالحلقة الجاية: القطة رجعت.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   [
+    "omar",
+    "jumping back startled with wide eyes from a tiny grey kitten sitting on a living room rug"
+   ],
+   [
+    "omar",
+    "peeking from behind a sofa cushion toward the viewer with a nervous smile"
+   ],
+   [
+    "omar",
+    "standing on a sofa pointing down dramatically at a tiny grey kitten on the rug"
+   ],
+   [
+    "amal omar",
+    "Amal pointing at a tiny grey kitten hiding under a chair while Omar listens from the sofa, living room"
+   ],
+   [
+    "omar",
+    "crouching and slowly reaching one finger toward a tiny grey kitten, brave but nervous, living room"
+   ],
+   [
+    "omar",
+    "surprised wide smile as a tiny grey kitten sniffs his finger, living room"
+   ]
+  ]
+ },
+ {
+  "id": "nv_r04c",
+  "title": "أول يوم في النادي",
+  "variant_of": "r04",
+  "variant_kind": "c_other_character_place",
+  "topic_from": "v1_r04",
+  "hook_text": "مين<br>يلعب معايا؟",
+  "lines": [
+   {
+    "text": "أول يوم في النادي… عمر لزق في السور!"
+   },
+   {
+    "text": "طفلك كده؟ ابعتلنا اسمه."
+   },
+   {
+    "text": "ماما بتشاور… وهو بيعد العصافير."
+   },
+   {
+    "text": "نونو نوّر جنب الكورة وقال: شوطها يا بطل!"
+   },
+   {
+    "text": "أمل صقفت… وعمر شاط الكورة للولاد."
+   },
+   {
+    "text": "واحد نده: تعالى العب! يا ترى هيروح؟"
+   }
+  ],
+  "cta": "حكاية باسم طفلك؟ ابعتلنا في الرسايل.",
+  "sfx": [
+   {
+    "at": 5,
+    "name": "bonk",
+    "card": "⚽ شووووط!"
+   }
+  ],
+  "caption": "أول يوم في مكان جديد وطفلك لازق فيكي؟ 🫣 احكيلنا في التعليقات.\nالحلقة الجاية: تاني يوم.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   [
+    "omar",
+    "standing shyly with his back pressed against a green fence at a sunny sports club"
+   ],
+   [
+    "omar",
+    "peeking shyly toward the viewer from beside a green fence, sunny sports club"
+   ],
+   [
+    "omar",
+    "sitting alone on a wooden bench looking up at small birds, an empty football goal in the background"
+   ],
+   [
+    "omar nonu",
+    "the firefly Nonu glowing above a football at Omar's feet on green grass, Omar looking down curious"
+   ],
+   [
+    "omar",
+    "kicking a football with a brave determined face on green grass"
+   ],
+   [
+    "omar",
+    "smiling with surprise and looking to the side, green football field"
+   ]
+  ]
+ }
+]
