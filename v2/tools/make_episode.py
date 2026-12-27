@@ -99,7 +99,7 @@ def overlays():
 body{{margin:0;width:{W}px;height:{H}px;background:transparent;font-family:'Cairo';overflow:hidden;position:relative}}
 .cap{{position:absolute;left:70px;right:150px;bottom:430px;text-align:center;font-weight:900;font-size:58px;line-height:1.45;color:#fff;text-shadow:0 0 6px #000,0 3px 0 #2a1a0a,3px 0 0 #2a1a0a,-3px 0 0 #2a1a0a,0 -3px 0 #2a1a0a,0 6px 18px rgba(0,0,0,.6)}}
 .on{{color:#ffd54a}} .ai{{position:absolute;top:150px;left:36px;font-size:30px;background:rgba(0,0,0,.55);color:#fff;padding:8px 18px;border-radius:14px;font-weight:700}}
-.hook{{position:absolute;top:250px;left:60px;right:60px;text-align:center;font-family:'Lalezar';font-size:92px;line-height:1.25;color:#fff;text-shadow:0 0 8px #000,0 5px 0 #c0663a,0 8px 24px rgba(0,0,0,.6)}}
+.hook{{position:absolute;top:{CFG.get('hook_top',250)}px;left:60px;right:60px;text-align:center;font-family:'Lalezar';font-size:92px;line-height:1.25;color:#fff;text-shadow:0 0 8px #000,0 5px 0 #c0663a,0 8px 24px rgba(0,0,0,.6)}}
 .card{{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:300px 70px 0}}
 .pic{{width:400px;height:400px;border-radius:50%;object-fit:cover;border:10px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.2)}}
 .h{{font-family:'Lalezar';font-size:84px;line-height:1.25;color:#c0663a;margin-top:40px}} .sub{{font-size:46px;color:#3b2a1a;font-weight:700;line-height:1.55;margin-top:14px}}

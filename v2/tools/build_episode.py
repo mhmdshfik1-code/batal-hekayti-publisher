@@ -16,6 +16,9 @@ def prep(e, D):
     lines = [l["text"] for l in e["lines"]]
     open(f"{D}/narration.txt", "w", encoding="utf-8").write("\n".join(lines + cta) + "\n")
     chars = json.load(open(f"{BASE}/تسويق/ريل_1/spec.json", encoding="utf-8"))["chars"]; chars.pop("hero", None)
+    refs = f"{CODE}/صور"  # الوصف المعتمد بعد 23/12 (أمل بجزمة) بيغلب وصف ريل_1 القديم اللي كان بيطلّعها حافية
+    for k, v in json.load(open(f"{refs}/مراجع_الشخصيات/الوصف.json", encoding="utf-8")).items():
+        chars.setdefault(k, {}).update(label=v["label"], desc=v["desc"], ref=f"{refs}/{v['ref']}")
     sc = [{"id": f"s{i+1:02d}", "chars": c.split(), "action": a + ", framed from the knees up, no text anywhere"} for i, (c, a) in enumerate(e["scenes"])]
     assert len(sc) == len(lines), "لازم مشهد لكل سطر"
     json.dump({"out": f"{D}/scenes", "size": [768, 1360], "chars": chars, "scenes": sc}, open(f"{D}/spec.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -23,6 +26,7 @@ def prep(e, D):
     n = len(lines)
     end = dict(END, **e.get("end", {}))
     if e.get("ask"): r["ask"] = e["ask"]
+    if e.get("hook_top"): r["hook_top"] = e["hook_top"]
     r.update(hook=e["hook_text"], scenes=n, cta_spoken=[n, n + 1], tempo=e.get("tempo", 1.1), page_flip=False, end=end,
              sfx=[[s["at"], SFX.get(s["name"], s["name"]), 0.4, 0.3, s["card"]] for s in e.get("sfx", [])])
     json.dump(r, open(f"{D}/reel.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
