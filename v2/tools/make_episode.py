@@ -40,6 +40,8 @@ CARDS=[]
 for j,x in enumerate(CFG['sfx']):
     if len(x)>4 and x[4]:
         st=[v for v in VO if v[1]==x[0]-1][0][0]+x[3]; CARDS.append((st,st+1.4,f'sfxcard_{j}.png'))
+ASK=CFG.get('ask')  # v3: طلب واحد على الشاشة قبل وسيط ثواني المشاهدة {text,at_s,secs}
+if ASK: CARDS.append((ASK['at_s'],ASK['at_s']+ASK.get('secs',2.5),'ask.png'))
 # ---- الطبقات
 SW=1240; SES=None
 def layer(i):
@@ -97,13 +99,14 @@ def overlays():
 body{{margin:0;width:{W}px;height:{H}px;background:transparent;font-family:'Cairo';overflow:hidden;position:relative}}
 .cap{{position:absolute;left:70px;right:150px;bottom:430px;text-align:center;font-weight:900;font-size:58px;line-height:1.45;color:#fff;text-shadow:0 0 6px #000,0 3px 0 #2a1a0a,3px 0 0 #2a1a0a,-3px 0 0 #2a1a0a,0 -3px 0 #2a1a0a,0 6px 18px rgba(0,0,0,.6)}}
 .on{{color:#ffd54a}} .ai{{position:absolute;top:150px;left:36px;font-size:30px;background:rgba(0,0,0,.55);color:#fff;padding:8px 18px;border-radius:14px;font-weight:700}}
-.hook{{position:absolute;top:250px;left:60px;right:60px;text-align:center;font-family:'Lalezar';font-size:92px;line-height:1.25;color:#fff;text-shadow:0 0 8px #000,0 5px 0 #c0663a,0 8px 24px rgba(0,0,0,.6)}}
+.hook{{position:absolute;top:{CFG.get('hook_top',250)}px;left:60px;right:60px;text-align:center;font-family:'Lalezar';font-size:92px;line-height:1.25;color:#fff;text-shadow:0 0 8px #000,0 5px 0 #c0663a,0 8px 24px rgba(0,0,0,.6)}}
 .card{{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:300px 70px 0}}
 .pic{{width:400px;height:400px;border-radius:50%;object-fit:cover;border:10px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.2)}}
 .h{{font-family:'Lalezar';font-size:84px;line-height:1.25;color:#c0663a;margin-top:40px}} .sub{{font-size:46px;color:#3b2a1a;font-weight:700;line-height:1.55;margin-top:14px}}
 .btn{{margin-top:40px;background:#c0663a;color:#fff;font-weight:900;font-size:56px;padding:18px 50px;border-radius:60px}} .off{{margin-top:26px;font-size:42px;color:#2e7d32;font-weight:900}}
 .small{{font-size:30px;color:#7a5a3a;margin-top:30px}}
-.sfx{{position:absolute;top:620px;left:0;right:0;text-align:center}} .sfx span{{display:inline-block;background:#fff;color:#c0663a;font-family:'Lalezar';font-size:70px;padding:10px 44px;border-radius:40px;border:6px solid #c0663a;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}}
+.sfx{{position:absolute;top:250px;left:0;right:0;text-align:center}} .sfx span{{display:inline-block;background:#fff;color:#c0663a;font-family:'Lalezar';font-size:70px;padding:10px 44px;border-radius:40px;border:6px solid #c0663a;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}}
+.ask{{position:absolute;top:250px;left:60px;right:60px;text-align:center}} .ask span{{display:inline-block;background:#c0663a;color:#fff;font-weight:900;font-size:50px;line-height:1.4;padding:14px 44px;border-radius:50px;border:5px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.3)}}
 </style></head><body>{body}</body></html>"""
     J=[]
     for i,(a,b,txt) in enumerate(CAP):
@@ -111,6 +114,7 @@ body{{margin:0;width:{W}px;height:{H}px;background:transparent;font-family:'Cair
         for k in range(len(ws)): J.append((f'cap_{i}_{k}.png',pg("<div class='cap'>"+" ".join(f"<span class='{'on' if j==k else ''}'>{w}</span>" for j,w in enumerate(ws))+"</div>")))
     for j,x in enumerate(CFG['sfx']):
         if len(x)>4 and x[4]: J.append((f'sfxcard_{j}.png',pg(f"<div class='sfx'><span>{x[4]}</span></div>")))
+    if CFG.get('ask'): J.append(('ask.png',pg(f"<div class='ask'><span>{CFG['ask']['text']}</span></div>")))
     J.append(('ai.png',pg("<div class='ai'>معمول بالذكاء الاصطناعي</div>")))
     J.append(('hook.png',pg(f"<div class='hook'>{CFG['hook']}</div>")))
     shutil.copy(CFG['end_pic'],f'{OV}/pic.jpg') if os.path.isdir(OV) else None

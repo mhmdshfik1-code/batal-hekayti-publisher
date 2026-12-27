@@ -14,7 +14,7 @@ def access_token():
 
 def upload(item):
     tok = access_token(); video = ROOT / item["video"]
-    title = item["caption"].split("\n")[0][:88] + " #Shorts"
+    title = (item.get("yt_title") or item["caption"].split("\n")[0])[:88] + " #Shorts"  # yt_title: مسؤول الواجهة (v3)
     desc = item["caption"] + "\n\n#Shorts #صنع_بالذكاء_الاصطناعي"
     kids = item.get("made_for_kids", True)   # kids' stories = True (COPPA); parent-facing (behind the scenes) = False
     privacy = item.get("yt_privacy", "public")
