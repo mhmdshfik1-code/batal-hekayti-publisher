@@ -252,5 +252,47 @@
   "cover": "media/nv_r04c_cover.jpg",
   "cover_youtube": "media/nv_r04c_cover_youtube.jpg",
   "script": "v2/episodes/variants_2026-12-25.json"
+ },
+ {
+  "id": "v3_ep01",
+  "date": "2026-12-30",
+  "variant": "v3",
+  "title": "v3_ep01_خمس دقايق ماما",
+  "yt_title": "خمس دقايق بتوقيت ماما 😂 كرتون مصري عمر وأمل",
+  "video": "media/v3_ep01.mp4",
+  "caption": "ماما بتقول «خمس دقايق ونمشي»… وبتمشوا بعد قد إيه؟ 😂\nالشاي خلص؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "status": "queued",
+  "cover": "media/v3_ep01_cover.jpg",
+  "cover_youtube": "media/v3_ep01_cover_youtube.jpg",
+  "script": "v3/episodes/scout_2026-12-27.json"
+ },
+ {
+  "id": "v3_ep02",
+  "date": "2027-01-01",
+  "variant": "v3",
+  "title": "v3_ep02_أمل مش جعانة",
+  "yt_title": "مين أكل ساندوتش عمر؟ 😂 كرتون مصري عمر وأمل",
+  "video": "media/v3_ep02.mp4",
+  "caption": "مين عنده طفل «مش جعان» لحد ما يشوف أكل أخوه؟ 😂\nالحلقة الجاية: ألبوم عمر.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "status": "queued",
+  "cover": "media/v3_ep02_cover.jpg",
+  "cover_youtube": "media/v3_ep02_cover_youtube.jpg",
+  "script": "v3/episodes/scout_2026-12-27.json"
+ },
+ {
+  "id": "v3_ep03",
+  "date": "2027-01-03",
+  "variant": "v3",
+  "title": "v3_ep03_صورة عمر الوحيدة",
+  "yt_title": "الطفل الأول والطفل التاني 😂 كرتون مصري عمر وأمل",
+  "video": "media/v3_ep03.mp4",
+  "caption": "الطفل الأول ليه ألف صورة… والتاني ليه كام؟ 😂\nإيه اللي ورا الكنبة؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "status": "queued",
+  "cover": "media/v3_ep03_cover.jpg",
+  "cover_youtube": "media/v3_ep03_cover_youtube.jpg",
+  "script": "v3/episodes/scout_2026-12-27.json"
  }
 ]

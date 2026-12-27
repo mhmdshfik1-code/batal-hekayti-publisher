@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """One-time OAuth for the YouTube uploader. Env: YT_CLIENT_ID, YT_CLIENT_SECRET (never in files).
-  yt_oauth.py url [REDIRECT]        -> consent link (offline + consent, youtube.upload)
+  yt_oauth.py url [REDIRECT]        -> consent link (offline + consent; upload + readonly + analytics)
   yt_oauth.py exchange CODE_OR_URL [REDIRECT] -> prints refresh_token (to stdout only)"""
 import os, sys, json, urllib.parse, urllib.request
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+# v3 (24/12/2026): + readonly (stats, scout) + analytics (audience retention curve). Needs one new consent, then a new YT_REFRESH_TOKEN.
+SCOPE = " ".join("https://www.googleapis.com/auth/" + s for s in ("youtube.upload", "youtube.readonly", "yt-analytics.readonly"))
 red = sys.argv[3] if sys.argv[1] == "exchange" and len(sys.argv) > 3 else (sys.argv[2] if sys.argv[1] == "url" and len(sys.argv) > 2 else "http://localhost")
 if sys.argv[1] == "url":
     print("https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({

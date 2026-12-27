@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CAIRO = ZoneInfo("Africa/Cairo")
 OUT = ROOT / "متابعة" / "النجاح_يتعاد"
 WINDOW_D, MIN_AGE_H, MIN_POSTS, MIN_DAYS, LOW_VIEWS = 14, 72, 10, 7, 0.10
+MIN_VIEWS = 30  # v3: under this a post is a delivery problem, not a winner (25/12: Facebook r01 = 8 likes / 16 views -> 250 points)
 W = {"shares": 3, "saved": 2, "comments": 1.5, "likes": 0.5}
 
 
@@ -81,7 +82,7 @@ def rank(rows):
         p = [r for r in el if r["platform"] == plat]
         mean = sum(r["views"] for r in p) / len(p)
         for r in p:
-            if r["views"] < LOW_VIEWS * mean: r["eligible"] = False; dropped.append(r)
+            if r["views"] < max(LOW_VIEWS * mean, MIN_VIEWS): r["eligible"] = False; dropped.append(r)
     el = [r for r in el if r["eligible"]]
     for r in el: r["score"] = score(r)
     el.sort(key=lambda r: r["score"], reverse=True)

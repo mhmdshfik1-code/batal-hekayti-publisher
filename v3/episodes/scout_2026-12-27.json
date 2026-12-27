@@ -1,0 +1,309 @@
+[
+ {
+  "id": "v3_ep01",
+  "title": "خمس دقايق ماما",
+  "template": "جملة_ماما",
+  "from_scout": [
+   "OpOCgn7GsRA",
+   "92X_wG4uW_U"
+  ],
+  "hooks": [
+   "ماما قالت خمس دقايق ونمشي… من ساعة!",
+   "عمر واقف على الباب من ساعة… ليه؟",
+   "مش هنمشي بقى يا ماما؟!",
+   "خمس دقايق ماما بكام دقيقة؟",
+   "ماما بتسلّم على طنط… لتالت مرة!"
+  ],
+  "titles": [
+   "ماما قالت خمس دقايق",
+   "خمس دقايق بتوقيت ماما",
+   "عمر والمنبّه",
+   "السلام على الباب",
+   "هنمشي إمتى يا ماما",
+   "زيارة طنط اللي مابتخلصش",
+   "لما ماما تقول ماشيين",
+   "عمر لبس الجزمة بدري",
+   "أطول خمس دقايق",
+   "ماما على باب طنط"
+  ],
+  "titles_pick": [
+   "خمس دقايق بتوقيت ماما",
+   "أطول خمس دقايق"
+  ],
+  "hook_text": "خمس دقايق…<br>من ساعة!",
+  "cover_words": "هنمشي بقى؟",
+  "yt_title": "خمس دقايق بتوقيت ماما 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "ماما قالت خمس دقايق ونمشي… من ساعة!"
+   },
+   {
+    "text": "عمر لبس الجزمة ووقف على الباب."
+   },
+   {
+    "text": "وماما واقفة بتسلّم على طنط، من أول وجديد!"
+   },
+   {
+    "text": "أمل قالت لعمر: اقعد، دي خمس دقايق ماما."
+   },
+   {
+    "text": "عمر طلّع المنبّه، وحطه في إيد ماما!"
+   },
+   {
+    "text": "رن رن! وطنط قالت: طب مش هتشربوا الشاي؟"
+   }
+  ],
+  "sfx": [
+   {
+    "at": 5,
+    "name": "pop",
+    "card": "⏰ المنبّه!"
+   }
+  ],
+  "caption": "ماما بتقول «خمس دقايق ونمشي»… وبتمشوا بعد قد إيه؟ 😂\nالشاي خلص؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   [
+    "omar",
+    "looking up hopefully with a big smile next to a front door in a cozy apartment hallway, a small backpack in one hand"
+   ],
+   [
+    "omar",
+    "standing ready at a closed front door wearing a small backpack, impatient funny face, cozy apartment hallway"
+   ],
+   [
+    "omar",
+    "leaning his back against a wall in an apartment hallway, bored tired face, eyes rolled up"
+   ],
+   [
+    "omar amal",
+    "the two siblings sitting side by side on a hallway bench, the girl patting the boy's shoulder with a knowing smile"
+   ],
+   [
+    "omar",
+    "proudly holding up a round red alarm clock without numbers, cheeky smile, apartment hallway"
+   ],
+   [
+    "omar amal",
+    "the two siblings sitting on a sofa with tired surprised faces, a tray with tea cups on the table in front of them"
+   ]
+  ],
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "duration_s": 28.7
+ },
+ {
+  "id": "v3_ep02",
+  "title": "أمل مش جعانة",
+  "template": "كلمة_وعكسها",
+  "from_scout": [
+   "pp46CZnuiWA"
+  ],
+  "hooks": [
+   "أمل قالت: أنا مش جعانة خالص!",
+   "مين أكل ساندوتش عمر؟!",
+   "أمل مش جعانة… بس بوقها مليان!",
+   "ساندوتش عمر بينقص لوحده؟",
+   "ماما شالت الطبق… وأمل ندمت!"
+  ],
+  "titles": [
+   "أمل مش جعانة",
+   "مين أكل الساندوتش",
+   "ساندوتش عمر بينقص",
+   "لما أمل تقول مش جعانة",
+   "الساندوتش اللي اختفى",
+   "أمل والطبق",
+   "مش جعانة خالص",
+   "بوق أمل مليان",
+   "عمر بيدوّر على ساندوتشه",
+   "جعانة بعد دقيقة"
+  ],
+  "titles_pick": [
+   "مين أكل ساندوتش عمر",
+   "جعانة بعد دقيقة"
+  ],
+  "hook_text": "مش جعانة<br>خالص!",
+  "cover_words": "مين أكله؟",
+  "yt_title": "مين أكل ساندوتش عمر؟ 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "أمل قالت: أنا مش جعانة خالص!"
+   },
+   {
+    "text": "ماما شالت الطبق، وقالت: براحتك."
+   },
+   {
+    "text": "وبعد دقيقة، الساندوتش بتاع عمر نقص حتة!"
+   },
+   {
+    "text": "عمر بص جنبه، لقى أمل عاملة نفسها مش هنا!"
+   },
+   {
+    "text": "قالتله: أنا بدوقه بس!"
+   },
+   {
+    "text": "ودلوقتي ماما بتدوّر على ساندوتشها هي!"
+   }
+  ],
+  "sfx": [
+   {
+    "at": 3,
+    "name": "pop",
+    "card": "🥪 حتة نقصت!"
+   }
+  ],
+  "caption": "مين عنده طفل «مش جعان» لحد ما يشوف أكل أخوه؟ 😂\nالحلقة الجاية: ألبوم عمر.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   [
+    "amal",
+    "sitting at a kitchen table with arms crossed, turning her face away from a plate of food, stubborn funny face"
+   ],
+   [
+    "amal",
+    "sitting at an empty kitchen table with a surprised face, hands flat on the table"
+   ],
+   [
+    "omar",
+    "sitting at a kitchen table staring in shock at a sandwich with one bite missing on his plate"
+   ],
+   [
+    "omar amal",
+    "sitting side by side at a kitchen table, the girl has puffy full cheeks and an innocent look, the boy looks at her suspiciously"
+   ],
+   [
+    "amal",
+    "sitting at a kitchen table holding a small piece of sandwich with an innocent smile"
+   ],
+   [
+    "omar amal",
+    "the two siblings standing next to a kitchen table looking at each other with guilty surprised faces, an empty plate on the table"
+   ]
+  ],
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.12,
+  "duration_s": 27.8
+ },
+ {
+  "id": "v3_ep03",
+  "title": "صورة عمر الوحيدة",
+  "template": "الأول_والتاني",
+  "from_scout": [
+   "7FhmjDki5rQ"
+  ],
+  "hooks": [
+   "ألبوم أمل مليان… وعمر ليه صورة واحدة!",
+   "فين صور عمر يا ماما؟!",
+   "صورة عمر الوحيدة… نصها صباع بابا!",
+   "ليه مافيش صور لعمر؟",
+   "أمل ليها ألبوم… وعمر ليه إيه؟"
+  ],
+  "titles": [
+   "ألبوم أمل وصورة عمر",
+   "صورة عمر الوحيدة",
+   "فين صوري يا ماما",
+   "الطفل التاني",
+   "عمر بيصوّر نفسه",
+   "صباع بابا في الصورة",
+   "أول طفل وتاني طفل",
+   "ألبوم الصور",
+   "عمر المصوّر",
+   "صورة على الحيطة"
+  ],
+  "titles_pick": [
+   "فين صوري يا ماما",
+   "أول طفل وتاني طفل"
+  ],
+  "hook_text": "صورة واحدة<br>بس؟!",
+  "cover_words": "فين صوري؟",
+  "yt_title": "الطفل الأول والطفل التاني 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "ألبوم أمل مليان… وعمر ليه صورة واحدة!"
+   },
+   {
+    "text": "أمل بتضحك، أمل بتعطس، أمل نايمة!"
+   },
+   {
+    "text": "وصورة عمر نصها صباع بابا."
+   },
+   {
+    "text": "عمر أخد الموبايل وقال: هصوّر نفسي!"
+   },
+   {
+    "text": "صوّر ودنه، وصوّر السقف."
+   },
+   {
+    "text": "وصوّر حاجة ورا الكنبة… خلّت ماما تصرخ!"
+   }
+  ],
+  "sfx": [
+   {
+    "at": 4,
+    "name": "pop",
+    "card": "📸 تشك!"
+   }
+  ],
+  "caption": "الطفل الأول ليه ألف صورة… والتاني ليه كام؟ 😂\nإيه اللي ورا الكنبة؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   [
+    "omar amal",
+    "sitting side by side on a living room sofa, the girl smiling proudly with her hands on her chest, the boy looking down sadly with empty hands in his lap"
+   ],
+   [
+    "amal",
+    "laughing happily with closed eyes, sitting on a living room sofa"
+   ],
+   [
+    "omar",
+    "sitting on a rug looking closely at a small blank white card with a confused disappointed face, living room"
+   ],
+   [
+    "omar",
+    "holding up a plain smartphone at arm's length to take a selfie, big proud smile, living room"
+   ],
+   [
+    "omar",
+    "pointing a plain smartphone up toward the ceiling with one eye closed, playful face, living room"
+   ],
+   [
+    "omar amal",
+    "the two siblings peeking behind a living room sofa with wide surprised eyes"
+   ]
+  ],
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "duration_s": 29.1
+ }
+]

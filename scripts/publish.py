@@ -165,6 +165,12 @@ def fb_publish(item):
     return vid, link
 
 
+def first_comment(tok, media_id, text):
+    """v3: the free gift goes in our own first comment (no "comment WORD" ask: Meta demotes comment baiting).
+    Needs instagram_manage_comments / pages_manage_engagement; without them it only records the error."""
+    return http("POST", f"{API}/{media_id}/comments", {"message": text, "access_token": tok}).get("id")
+
+
 def media_info(tok, mid):
     return http("GET", f"{API}/{mid}", {
         "fields": "id,permalink,media_product_type,media_type,timestamp", "access_token": tok})
@@ -237,6 +243,12 @@ def cmd_publish():
                 print("FB PUBLISHED", link)
             except Exception as fe:
                 entry.update(fb_ok=False, fb_error=str(fe)[:400]); print("FB FAILED (Instagram not affected):", fe)
+        if item.get("first_comment"):
+            for key, m, t in (("ig", mid, tok), ("fb", entry.get("fb_video_id"), PAGE.get("token"))):
+                if not (m and t): continue
+                try: entry[f"{key}_comment_ok"] = bool(first_comment(t, m, item["first_comment"]))
+                except Exception as ce:
+                    entry[f"{key}_comment_ok"] = False; print(f"{key} first comment failed (post not affected):", str(ce)[:200])
         if os.environ.get("YT_REFRESH_TOKEN"):
             try:
                 sys.path.insert(0, str(ROOT / "scripts")); import youtube

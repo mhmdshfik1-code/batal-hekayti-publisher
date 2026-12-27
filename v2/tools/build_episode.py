@@ -21,7 +21,9 @@ def prep(e, D):
     json.dump({"out": f"{D}/scenes", "size": [768, 1360], "chars": chars, "scenes": sc}, open(f"{D}/spec.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     r = json.load(open(f"{BASE}/تسويق/ريل_1/reel.json", encoding="utf-8"))
     n = len(lines)
-    r.update(hook=e["hook_text"], scenes=n, cta_spoken=[n, n + 1], tempo=1.1, page_flip=False, end=END,
+    end = dict(END, **e.get("end", {}))
+    if e.get("ask"): r["ask"] = e["ask"]
+    r.update(hook=e["hook_text"], scenes=n, cta_spoken=[n, n + 1], tempo=e.get("tempo", 1.1), page_flip=False, end=end,
              sfx=[[s["at"], SFX.get(s["name"], s["name"]), 0.4, 0.3, s["card"]] for s in e.get("sfx", [])])
     json.dump(r, open(f"{D}/reel.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(f"{D}/caption.txt", "w", encoding="utf-8").write(e["caption"])
@@ -47,10 +49,33 @@ def tts(D):
     if bad: sys.exit(f"هلوسة «اشتركوا» في {bad} ⇒ أعد tts")
 
 
+def tight(D, keep=0.35):
+    """أي سكتة جوه السطر أطول من 0.45 ث بتتقصّر لـ keep (27/12: الموديل ساب 4.2 ث سكوت في نص سطر)."""
+    import wave, numpy as np
+    for f in sorted(glob.glob(f"{D}/lines/*.wav")):
+        with wave.open(f) as w: pr = w.getparams(); x = np.frombuffer(w.readframes(pr.nframes), np.int16)
+        fr = pr.framerate // 100; n = len(x) // fr
+        if pr.nchannels != 1 or n < 50: continue
+        e = np.sqrt((x[:n * fr].reshape(n, fr).astype(np.float32) ** 2).mean(1)); q = e < 0.025 * np.percentile(e, 95) + 20
+        out = []; last = 0; i = 0
+        while i < n:
+            if not q[i]: i += 1; continue
+            j = i
+            while j < n and q[j]: j += 1
+            if i > 0 and j < n and j - i > 45:
+                h = int(keep * 50); out.append(x[last * fr:(i + h) * fr]); last = j - h
+            i = j
+        if last:
+            out.append(x[last * fr:]); y = np.concatenate(out)
+            with wave.open(f, "wb") as w: w.setparams(pr); w.writeframes(y.tobytes())
+            print("سكتة اتقصّرت", os.path.basename(f), round(len(x) / pr.framerate, 2), "→", round(len(y) / pr.framerate, 2))
+
+
 def render(e, D):
+    tight(D)
     out = f"{D}/{e['id']}.mp4"
     subprocess.run([sys.executable, f"{HERE}/make_episode.py", D, out], check=True, cwd="/tmp")
-    subprocess.run([sys.executable, f"{CODE}/make_cover.py", f"{D}/final/s01.jpg", e["hook_text"], f"{D}/غلاف.jpg", f"عمر وأمل · {e['title']}"], check=True, cwd="/tmp")
+    subprocess.run([sys.executable, f"{CODE}/make_cover.py", f"{D}/final/s01.jpg", e.get("cover_words", e["hook_text"]), f"{D}/غلاف.jpg", f"عمر وأمل · {e['title']}"], check=True, cwd="/tmp")
     return out
 
 

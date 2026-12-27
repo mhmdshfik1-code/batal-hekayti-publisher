@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """مراجع v2 المستقل: checklist بدرجات (من 10) + حكم Gemini اختياري بمعايير مكتوبة.
 الكاتب (Claude) مش هو المراجع: القواعد هنا ثابتة بالكود، والحكم التاني من موديل مختلف (Gemini) ببرومبت المراجع.
-usage: score.py episode.json [--judge]   → يطبع JSON بالدرجات وسبب كل خصم. الحد الأدنى للنشر 8.5.
+usage: score.py episode.json [--judge] [--log] | score.py audit   → يطبع JSON بالدرجات وسبب كل خصم. الحد الأدنى للنشر 8.5.
 """
 import json, re, sys, os, urllib.request
 
@@ -16,6 +16,12 @@ BANNED = {
     "علامات تجارية": r"ديزني|باربي|سبايدر|ماكدونالدز|كوكاكولا|بيبسي|آيفون|ايفون|نايك|أديداس|يوتيوبر",
     "سعر جوه الحلقة": r"\d+ ?(ج|جنيه|د\.ك)|خصم",
 }
+# v3 (24/12/2026): طلب كومنت بكلمة = comment baiting عند Meta (facebook.com/business/help/259911614709806) ⇒ ممنوع
+BANNED["طلب كومنت بكلمة (Meta بتقلل توزيعه)"] = r"(اكتب|اكتبي|اكتبوا|اكتبولنا|علّق|علقوا)[^.\n]{0,25}(كلمة|كومنت|تعليق|حرف|رقم|إيموجي)|منشن|اعمل(وا)? (لايك|شير)"
+ASKS = {"متابعة": r"تابع(نا|ونا|وا|ي)?(?=\W|$)", "رسايل/طلب": r"ابعتلنا|ابعتولنا|اطلب|في الرسايل", "حفظ": r"احفظ", "مشاركة": r"شارك|ابعت(ها|يها|وها) ل", "هدية/لينك": r"حمّل|حمل الهدية|اللينك في"}
+ASK_BEFORE_S = 6.0  # وسيط ثواني المشاهدة 24/12: 6.0 ث، والطلب القديم كان بييجي عند ث 35.6 ⇒ 0 من 11 ريل وصلوله
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REVIEWS = os.path.join(ROOT, "v3", "data", "reviews.jsonl")
 OPEN_END = r"…$|\.\.\.$|؟$|الحلقة الجاية|بكرة|يا ترى|نكمل"
 PARENTS = r"ماما|بابا|تيتا|جدو|خالتو|عمو"
 
@@ -23,7 +29,39 @@ PARENTS = r"ماما|بابا|تيتا|جدو|خالتو|عمو"
 def words(t): return len(re.findall(r"\S+", t))
 
 
-def score(ep):
+def norm(t): return re.sub(r"[^\w\s]|[\u064b-\u0652]", "", t.replace("<br>", " ")).split()
+
+
+def sameness(ep, prev):
+    """سياسة يوتيوب (المحتوى المتكرر): مقارنة بآخر 5 فيديوهات. بيرجّع سبب الرفض أو None."""
+    import difflib
+    a = norm(ep["lines"][0]["text"])
+    for p in prev[-5:]:
+        b = norm(p["first_line"])
+        if difflib.SequenceMatcher(None, a, b).ratio() >= 0.6: return f"افتتاح شبه {p['id']}: «{p['first_line']}»"
+    t = ep.get("template")
+    if t and len(prev) >= 4 and all(p.get("template") == t for p in prev[-4:]): return f"نفس القالب «{t}» خامس مرة ورا بعض"
+    return None
+
+
+def load_prev(exclude):
+    """آخر الفيديوهات بترتيب الطابور من v3/data/transcripts.json."""
+    try:
+        tx = json.load(open(os.path.join(ROOT, "v3/data/transcripts.json"), encoding="utf-8"))
+        q = sorted(json.load(open(os.path.join(ROOT, "queue.json"), encoding="utf-8")), key=lambda i: i["date"])
+    except FileNotFoundError: return []
+    return [{"id": i["id"], "first_line": tx[i["id"]]["lines"][0]["text"], "template": i.get("template", "v1" if i["id"].startswith("r") else None)}
+            for i in q if i["id"] in tx and i["id"] not in exclude]
+
+
+def audit():
+    """لو رفض 0 من آخر 20 يبقى مش بيراجع."""
+    r = [json.loads(l) for l in open(REVIEWS, encoding="utf-8")][-20:]
+    rej = sum(not x["pass"] for x in r)
+    return {"reviews": len(r), "rejected": rej, "verdict": "لسه أقل من 20 مراجعة" if len(r) < 20 else ("شدّد المعايير: رفض 0 من 20" if rej == 0 else "بيراجع فعلاً")}
+
+
+def score(ep, prev=()):
     lines = [l["text"] for l in ep["lines"]]
     body = " ".join(lines)
     allt = body + " " + ep.get("caption", "") + " " + ep.get("hook_text", "")
@@ -35,6 +73,14 @@ def score(ep):
     for k, rx in BANNED.items():
         m = re.search(rx, (body + " " + ep.get("hook_text", "")) if k == "سعر جوه الحلقة" else allt)
         if m: fails.append(f"{k}: «{m.group(0)}»")
+    v3 = "ask" in ep  # حلقات v3 عندها ask {text, at_s}: طلب واحد بس وبدري. حلقات قبل كده بتتقيّم زي ما كانت
+    if v3:
+        ask_txt = " ".join([ep["ask"]["text"], ep.get("cta", ""), ep.get("caption", "").split("#")[0]])
+        kinds = [k for k, rx in ASKS.items() if re.search(rx, ask_txt)]
+        if len(kinds) != 1: fails.append(f"لازم طلب واحد بس، لقيت {len(kinds)}: {kinds}")
+        if ep["ask"]["at_s"] >= ASK_BEFORE_S: fails.append(f"الطلب عند ث {ep['ask']['at_s']} (لازم قبل {ASK_BEFORE_S})")
+        w = sameness(ep, list(prev))
+        if w: fails.append(w)
     dur = ep.get("duration_s") or round(words(body + " " + ep.get("cta", "")) / WPS, 1)
     item("الطول 20–30 ث", 1.5, 20 <= dur <= 30, f"{dur} ث")
     first = lines[0] if lines else ""
@@ -97,6 +143,14 @@ def calibrate(pairs):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "audit": print(json.dumps(audit(), ensure_ascii=False)); sys.exit()
     eps = json.load(open(sys.argv[1], encoding="utf-8"))
     eps = eps if isinstance(eps, list) else [eps]
-    print(json.dumps([score(e) for e in eps], ensure_ascii=False, indent=1))
+    prev, res = load_prev({e["id"] for e in eps}), []
+    for e in eps:
+        res.append(score(e, prev)); prev.append({"id": e["id"], "first_line": e["lines"][0]["text"], "template": e.get("template")})
+    if "--log" in sys.argv:
+        import datetime
+        with open(REVIEWS, "a", encoding="utf-8") as f:
+            for r in res: f.write(json.dumps({"date": datetime.date.today().isoformat(), "id": r["id"], "final": r["final"], "pass": r["pass"], "why": r["hard_fail"]}, ensure_ascii=False) + "\n")
+    print(json.dumps(res, ensure_ascii=False, indent=1))
