@@ -25,8 +25,14 @@ for i in range(len(L)):
 d=[dur(f'{D}/lines_fast/{i:02d}.wav') for i in range(len(L))]
 # ---- التايم لاين
 t=0.0; SEG=[]; CAP=[]; VO=[]
+SHOTS=CFG.get('shots')  # 29/12: لقطات جوه السطر [["full",1,0.6],["split",[1,2],0.4]] بقطع مباشر، بدل مشهد واحد لكل سطر
 for i in range(NS):
-    a=t; t+=0.2 if i==0 else 0.3; VO.append((t,i)); CAP.append((t,t+d[i]+0.1,L[i])); t+=d[i]+0.15; SEG.append(('img',i+1,a,t))
+    a=t; t+=0.2 if i==0 else 0.3; VO.append((t,i)); CAP.append((t,t+d[i]+0.1,L[i])); t+=d[i]+0.15
+    if SHOTS:
+        q=a
+        for kind,im,fr_ in SHOTS[i]: SEG.append(('img' if kind=='full' else 'split',im,q,q+(t-a)*fr_)); q+=(t-a)*fr_
+        SEG[-1]=SEG[-1][:3]+(t,)
+    else: SEG.append(('img',i+1,a,t))
 a=t; t+=0.35
 for i in CFG["cta_spoken"]: VO.append((t,i)); t+=d[i]+0.25  # الدعوة مكتوبة على الكارت، من غير ترجمة
 t+=1.0; SEG.append(('end',None,a,t)); T=t
@@ -42,6 +48,39 @@ for j,x in enumerate(CFG['sfx']):
         st=[v for v in VO if v[1]==x[0]-1][0][0]+x[3]; CARDS.append((st,st+1.4,f'sfxcard_{j}.png'))
 ASK=CFG.get('ask')  # v3: طلب واحد على الشاشة قبل وسيط ثواني المشاهدة {text,at_s,secs}
 if ASK: CARDS.append((ASK['at_s'],ASK['at_s']+ASK.get('secs',2.5),'ask.png'))
+# ---- الترجمة: عادية (السطر كله)، أو captions=short: سطر واحد قصير والكلمة المنطوقة ملوّنة بتوقيت whisper
+def word_times(i,ws):
+    """توقيت كل كلمة من whisper على الصوت النهائي. لو مش متاح أو العدد مختلف: توزيع على طول الكلمة."""
+    import base64,difflib,urllib.request
+    n=lambda x: re.sub(r'[^\u0621-\u064A]','',re.sub('[أإآ]','ا',x).replace('ى','ي').replace('ة','ه'))
+    tot=sum(len(n(w))+1 for w in ws); c=0; est=[]
+    for w in ws: est.append(c/tot*d[i]); c+=len(n(w))+1
+    if not os.environ.get('CF_TOKEN'): return est,False
+    cache=f'{D}/lines_fast/{i:02d}.words.json'
+    if not os.path.exists(cache):
+        rq=urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT']}/ai/run/@cf/openai/whisper-large-v3-turbo",data=json.dumps({'audio':base64.b64encode(open(f'{D}/lines_fast/{i:02d}.wav','rb').read()).decode(),'language':'ar'}).encode(),headers={'Authorization':f"Bearer {os.environ['CF_TOKEN']}",'Content-Type':'application/json','User-Agent':'curl/8'})
+        res=json.load(urllib.request.urlopen(rq,timeout=120))['result']; json.dump([(x['word'],x['start'],x['end']) for g in res.get('segments',[]) for x in g.get('words',[])],open(cache,'w'),ensure_ascii=False)
+    W_=json.load(open(cache)); out=[None]*len(ws)
+    for tag,a0,a1,b0,b1 in difflib.SequenceMatcher(None,[n(w) for w in ws],[n(w[0]) for w in W_]).get_opcodes():
+        if tag=='equal' or (tag=='replace' and a1-a0==b1-b0):
+            for k in range(a1-a0): out[a0+k]=W_[b0+k][1]
+    hit=sum(x is not None for x in out)
+    for k in range(len(ws)):  # كلمة whisper دمجها: بين جيرانها
+        if out[k] is None:
+            p_=out[k-1] if k else 0; nx=next((x for x in out[k+1:] if x is not None),d[i]); out[k]=p_+(nx-p_)/2 if k else 0
+    print(f'ترجمة سطر {i}: {hit}/{len(ws)} كلمة بتوقيت whisper'); return out,True
+CAPW={}
+if CFG.get('captions')=='short':
+    CAP0,CAP=CAP,[]
+    for i,(a,b,txt) in enumerate(CAP0):
+        ws=txt.split(' '); st,_=word_times(i,ws); grp=[]
+        for k,w in enumerate(ws):  # الجملة بين علامتين ترقيم، وبتتقسّم بالتساوي على سطور بحد أقصى 3 كلمات (مافيش كلمة لوحدها)
+            if not grp or ws[k-1][-1] in '،!؟:…': grp.append([])
+            grp[-1].append(k)
+        grp=[list(map(int,x)) for g in grp for x in np.array_split(g,-(-len(g)//3))]
+        for gi,g in enumerate(grp):
+            s0=a+(st[g[0]] if gi else 0); e0=a+st[grp[gi+1][0]] if gi+1<len(grp) else b
+            CAPW[len(CAP)]=[a+st[k] for k in g]; CAP.append((s0,e0,' '.join(ws[k] for k in g)))
 # ---- الطبقات
 SW=1240; SES=None
 def layer(i):
@@ -61,7 +100,7 @@ LAY={}
 def get(i):
     if i not in LAY:
         for k in list(LAY):
-            if k<i-1: del LAY[k]
+            if k<i-1 and not SHOTS: del LAY[k]
         LAY[i]=layer(i)
     return LAY[i]
 def warp(im,s,dx,dy):
@@ -75,8 +114,17 @@ def O(n):
         im=cv2.imread(f'{OV}/{n}',cv2.IMREAD_UNCHANGED); ovc[n]=(cv2.cvtColor(im[:,:,:3],cv2.COLOR_BGR2RGB).astype(np.float32),im[:,:,3:4].astype(np.float32)/255)
     return ovc[n]
 def over(fr,n,op=1.0): rgb,a=O(n); a=a*op; return fr*(1-a)+rgb*a
+FOC=CFG.get('focus',{})  # مركز الوش (0–1 من ارتفاع الصورة) للنص المقسوم
+HALF={}
+def half(i,z):
+    if i not in HALF: HALF[i]=cv2.cvtColor(cv2.imread(f'{D}/final/s{i:02d}.jpg'),cv2.COLOR_BGR2RGB)
+    im=HALF[i]; h,w=im.shape[:2]; hh=H//2; f=FOC.get(str(i),{}); cw=w*f.get('w',1.0)/z; ch=cw*hh/W; cx=w*f.get('x',0.5); cy=h*f.get('y',0.4)
+    x0=min(max(0,cx-cw/2),w-cw); y0=min(max(0,cy-ch/2),h-ch); k=W/cw
+    return cv2.warpAffine(im,np.float32([[k,0,-x0*k],[0,k,-y0*k]]),(W,hh),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
 def segf(sg,t):
     kind,i,a,b=sg; p=min(1,max(0,(t-a)/(b-a))); e=p*p*(3-2*p)
+    if kind=='split':
+        fr=np.concatenate([half(i[0],1.0+0.05*e),half(i[1],1.05-0.05*e)]); fr[H//2-7:H//2+7]=(255,255,255); return fr
     if kind=='end':
         rgb,al=O('end.png'); op=min(1,max(0,(t-a)/0.4)); return cream*(1-al*op)+rgb*al*op
     bg,img,al=get(i); base=max(W/img.shape[1],H/img.shape[0]); dr=1 if i%2 else -1; zi=1 if i%3 else -1
@@ -85,11 +133,11 @@ def segf(sg,t):
     return (B*(1-A)+F*A)*VIG
 def frame(t):
     k=next((j for j,s in enumerate(SEG) if s[2]<=t<s[3]),0 if t<SEG[0][3] else len(SEG)-1); fr=segf(SEG[k],t)
-    if k+1<len(SEG) and t>SEG[k+1][2]-0.3: q=(t-(SEG[k+1][2]-0.3))/0.3; fr=fr*(1-q)+segf(SEG[k+1],SEG[k+1][2]+0.001)*q
+    if k+1<len(SEG) and t>SEG[k+1][2]-0.3 and (not SHOTS or SEG[k+1][0]=='end'): q=(t-(SEG[k+1][2]-0.3))/0.3; fr=fr*(1-q)+segf(SEG[k+1],SEG[k+1][2]+0.001)*q
     if t<CFG['hook_secs']: fr=over(fr,'hook.png',max(0,min(1,(CFG['hook_secs']-t)/0.3)))
     for ci,(a,b,txt) in enumerate(CAP):
         if a<=t<b:
-            ws=txt.split(' '); w=min(len(ws)-1,int((t-a)/(b-a)*len(ws))); op=min(1,(t-a)/0.12,(b-t)/0.12); fr=over(fr,f'cap_{ci}_{w}.png',op)
+            ws=txt.split(' '); w=max(0,sum(x<=t for x in CAPW[ci])-1) if ci in CAPW else min(len(ws)-1,int((t-a)/(b-a)*len(ws))); op=1 if ci in CAPW else min(1,(t-a)/0.12,(b-t)/0.12); fr=over(fr,f'cap_{ci}_{w}.png',op)
     for a,b,n in CARDS:
         if a<=t<b: fr=over(fr,n,min(1,(t-a)/0.12,(b-t)/0.15))
     return np.clip(over(fr,'ai.png'),0,255).astype(np.uint8)
@@ -97,9 +145,10 @@ def overlays():
     css=re.search(r"<style>(.*?)</style>",open(f'{HERE}/fonts_base.html',encoding='utf-8').read(),re.S).group(1); faces="\n".join(re.findall(r"@font-face\s*\{[^}]*\}",css))
     pg=lambda body:f"""<html dir=rtl><head><meta charset=utf-8><style>{faces}
 body{{margin:0;width:{W}px;height:{H}px;background:transparent;font-family:'Cairo';overflow:hidden;position:relative}}
-.cap{{position:absolute;left:70px;right:150px;bottom:430px;text-align:center;font-weight:900;font-size:58px;line-height:1.45;color:#fff;text-shadow:0 0 6px #000,0 3px 0 #2a1a0a,3px 0 0 #2a1a0a,-3px 0 0 #2a1a0a,0 -3px 0 #2a1a0a,0 6px 18px rgba(0,0,0,.6)}}
+.cap{{position:absolute;left:70px;right:{70 if CAPW else 150}px;bottom:{330 if CAPW else 430}px;text-align:center;font-weight:900;white-space:{'nowrap' if CAPW else 'normal'};font-size:{80 if CAPW else 58}px;line-height:1.45;color:#fff;text-shadow:0 0 6px #000,0 3px 0 #2a1a0a,3px 0 0 #2a1a0a,-3px 0 0 #2a1a0a,0 -3px 0 #2a1a0a,0 6px 18px rgba(0,0,0,.6)}}
 .on{{color:#ffd54a}} .ai{{position:absolute;top:150px;left:36px;font-size:30px;background:rgba(0,0,0,.55);color:#fff;padding:8px 18px;border-radius:14px;font-weight:700}}
 .hook{{position:absolute;top:{CFG.get('hook_top',250)}px;left:60px;right:60px;text-align:center;font-family:'Lalezar';font-size:92px;line-height:1.25;color:#fff;text-shadow:0 0 8px #000,0 5px 0 #c0663a,0 8px 24px rgba(0,0,0,.6)}}
+.pill{{display:inline-block;background:#c0663a;border:6px solid #fff;border-radius:40px;padding:4px 48px;text-shadow:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}}
 .card{{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:300px 70px 0}}
 .pic{{width:400px;height:400px;border-radius:50%;object-fit:cover;border:10px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.2)}}
 .h{{font-family:'Lalezar';font-size:84px;line-height:1.25;color:#c0663a;margin-top:40px}} .sub{{font-size:46px;color:#3b2a1a;font-weight:700;line-height:1.55;margin-top:14px}}
@@ -116,7 +165,7 @@ body{{margin:0;width:{W}px;height:{H}px;background:transparent;font-family:'Cair
         if len(x)>4 and x[4]: J.append((f'sfxcard_{j}.png',pg(f"<div class='sfx'><span>{x[4]}</span></div>")))
     if CFG.get('ask'): J.append(('ask.png',pg(f"<div class='ask'><span>{CFG['ask']['text']}</span></div>")))
     J.append(('ai.png',pg("<div class='ai'>معمول بالذكاء الاصطناعي</div>")))
-    J.append(('hook.png',pg(f"<div class='hook'>{CFG['hook']}</div>")))
+    J.append(('hook.png',pg(f"<div class='hook'><span class='{'pill' if CFG.get('hook_pill') else ''}'>{CFG['hook']}</span></div>")))
     shutil.copy(CFG['end_pic'],f'{OV}/pic.jpg') if os.path.isdir(OV) else None
     c=CFG['end']; J.append(('end.png',pg(f"<div class='card'><img class='pic' src='pic.jpg'><div class='h'>{c['h']}</div><div class='sub'>{c['sub']}</div><div class='btn'>{c['btn']}</div><div class='off'>{c['off']}</div><div class='small'>{c['small']}</div></div>")))
     from playwright.sync_api import sync_playwright

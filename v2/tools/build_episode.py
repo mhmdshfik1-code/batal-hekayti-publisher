@@ -19,16 +19,18 @@ def prep(e, D):
     refs = f"{CODE}/صور"  # الوصف المعتمد بعد 23/12 (أمل بجزمة) بيغلب وصف ريل_1 القديم اللي كان بيطلّعها حافية
     for k, v in json.load(open(f"{refs}/مراجع_الشخصيات/الوصف.json", encoding="utf-8")).items():
         chars.setdefault(k, {}).update(label=v["label"], desc=v["desc"], ref=f"{refs}/{v['ref']}")
-    sc = [{"id": f"s{i+1:02d}", "chars": c.split(), "action": a + ", framed from the knees up, no text anywhere"} for i, (c, a) in enumerate(e["scenes"])]
-    assert len(sc) == len(lines), "لازم مشهد لكل سطر"
+    sc = [{"id": f"s{i+1:02d}", "chars": c.split(), "action": a + ("" if "close-up" in a else ", framed from the knees up") + ", no text anywhere"} for i, (c, a) in enumerate(e["scenes"])]
+    if e.get("shots"): assert len(e["shots"]) == len(lines), "لازم لقطات لكل سطر"
+    else: assert len(sc) == len(lines), "لازم مشهد لكل سطر"
     json.dump({"out": f"{D}/scenes", "size": [768, 1360], "chars": chars, "scenes": sc}, open(f"{D}/spec.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     r = json.load(open(f"{BASE}/تسويق/ريل_1/reel.json", encoding="utf-8"))
     n = len(lines)
     end = dict(END, **e.get("end", {}))
     if e.get("ask"): r["ask"] = e["ask"]
-    if e.get("hook_top"): r["hook_top"] = e["hook_top"]
+    for k in ("hook_top", "hook_secs", "hook_pill", "shots", "focus", "captions"):  # shots = لقطات كل سطر (full/split)، captions=short = سطر واحد قصير
+        if e.get(k): r[k] = e[k]
     r.update(hook=e["hook_text"], scenes=n, cta_spoken=[n, n + 1], tempo=e.get("tempo", 1.1), page_flip=False, end=end,
-             sfx=[[s["at"], SFX.get(s["name"], s["name"]), 0.4, 0.3, s["card"]] for s in e.get("sfx", [])])
+             sfx=[[s["at"], SFX.get(s["name"], s["name"]), 0.4, s.get("off", 0.3), s["card"]] for s in e.get("sfx", [])])
     json.dump(r, open(f"{D}/reel.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(f"{D}/caption.txt", "w", encoding="utf-8").write(e["caption"])
 
@@ -79,7 +81,7 @@ def render(e, D):
     tight(D)
     out = f"{D}/{e['id']}.mp4"
     subprocess.run([sys.executable, f"{HERE}/make_episode.py", D, out], check=True, cwd="/tmp")
-    subprocess.run([sys.executable, f"{CODE}/make_cover.py", f"{D}/final/s01.jpg", e.get("cover_words", e["hook_text"]), f"{D}/غلاف.jpg", f"عمر وأمل · {e['title']}"], check=True, cwd="/tmp")
+    subprocess.run([sys.executable, f"{CODE}/make_cover.py", f"{D}/final/s{e.get('cover_scene', 1):02d}.jpg", e.get("cover_words", e["hook_text"]), f"{D}/غلاف.jpg", f"عمر وأمل · {e['title']}"], check=True, cwd="/tmp")
     return out
 
 
@@ -87,6 +89,6 @@ if __name__ == "__main__":
     e = [x for x in json.load(open(sys.argv[1], encoding="utf-8")) if x["id"] == sys.argv[2]][0]
     step = sys.argv[3] if len(sys.argv) > 3 else "all"; D = f"{BASE}/v2/حلقات/{e['id']}"; os.makedirs(D, exist_ok=True)
     if step in ("prep", "all"): prep(e, D)
-    if step in ("images", "all"): images(D, len(e["lines"]))
+    if step in ("images", "all"): images(D, len(e["scenes"]))
     if step in ("tts", "all"): tts(D)
     if step in ("render", "all"): print(render(e, D))

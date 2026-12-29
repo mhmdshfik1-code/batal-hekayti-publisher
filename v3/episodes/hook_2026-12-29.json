@@ -1,0 +1,210 @@
+[
+ {
+  "id": "v3_ep04",
+  "title": "قول آسف",
+  "template": "بتقوليها_غلط",
+  "source": "هوك من تحليل فيديو بعته محمد 29/12 (الفكرة بس، من غير نص ولا لقطة)",
+  "hooks": [
+   "إنتي بتقولي لابنك «قول آسف» غلط!",
+   "«قول آسف» مش بتنفع… وعمر أثبتها!",
+   "ابنك بيقول آسف وبيعملها تاني؟",
+   "بطّلي تقوليله قول آسف!",
+   "آسف رقم خمسة… والبرج لسه واقع!"
+  ],
+  "titles": [
+   "بتقولي لابنك «قول آسف» غلط",
+   "آسف رقم خمسة",
+   "قول آسف يا عمر",
+   "البرج اللي وقع مرتين",
+   "عمر وبرج أمل",
+   "آسف وبعدين",
+   "نصلّحها إزاي",
+   "كلمة أحسن من آسف",
+   "آسف على الفاضي",
+   "البرج والكورة"
+  ],
+  "titles_pick": [
+   "بتقولي لابنك «قول آسف» غلط",
+   "آسف رقم خمسة"
+  ],
+  "hook_text": "«قول آسف» غلط!",
+  "cover_words": "آسف رقم خمسة",
+  "yt_title": "بتقولي لابنك «قول آسف» غلط 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "إنتي بتقولي لابنك «قول آسف» غلط!"
+   },
+   {
+    "text": "عمر وقّع برج أمل، وماما قالت: قول آسف!"
+   },
+   {
+    "text": "عمر قال: آسف! وبعدين وقّعه تاني!"
+   },
+   {
+    "text": "خمس مرات آسف، والبرج لسه على الأرض!"
+   },
+   {
+    "text": "ماما غيّرتها وقالت: نصلّحها إزاي؟"
+   },
+   {
+    "text": "عمر بناه مع أمل، وبعدين بصّ للكورة…"
+   }
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "sfx": [
+   {
+    "at": 3,
+    "name": "bonk",
+    "card": "🧱 تاني؟!",
+    "off": 2.2
+   }
+  ],
+  "caption": "ابنك بيقول «آسف» وبيعملها تاني؟ جرّبي «نصلّحها إزاي؟» 😉\nوالكورة؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "captions": "short",
+  "hook_top": 880,
+  "hook_secs": 2.1,
+  "scenes": [
+   [
+    "omar",
+    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, cheeky smile looking straight at the viewer, soft living room background, close-up"
+   ],
+   [
+    "amal",
+    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, arms crossed, cute pouting angry face looking straight at the viewer, soft living room background, close-up"
+   ],
+   [
+    "omar",
+    "standing next to a pile of fallen colorful wooden blocks on a living room rug, hands behind his back, guilty awkward smile, both feet flat on the rug"
+   ],
+   [
+    "omar",
+    "pushing a tall tower of colorful wooden blocks that is tipping over, playful open mouth, living room"
+   ],
+   [
+    "amal",
+    "sitting on a living room rug behind a pile of scattered colorful wooden blocks, arms crossed, annoyed face"
+   ],
+   [
+    "omar",
+    "head and shoulders of a small child with a round chubby childish face, short chin and big eyes, same cartoon proportions as the reference sheet, curious closed-mouth smile with one finger on his cheek, eyes looking up, soft living room background, close-up"
+   ],
+   [
+    "omar amal",
+    "kneeling on both sides of a tall tower of colorful wooden blocks on a living room rug, smiling proudly"
+   ],
+   [
+    "omar amal",
+    "head and shoulders of the two small siblings side by side, round childish faces, surprised wide eyes looking to the left, soft living room background, close-up"
+   ]
+  ],
+  "shots": [
+   [
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     0.72
+    ],
+    [
+     "full",
+     1,
+     0.28
+    ]
+   ],
+   [
+    [
+     "full",
+     3,
+     0.6
+    ],
+    [
+     "full",
+     2,
+     0.4
+    ]
+   ],
+   [
+    [
+     "split",
+     [
+      1,
+      4
+     ],
+     0.45
+    ],
+    [
+     "full",
+     4,
+     0.55
+    ]
+   ],
+   [
+    [
+     "full",
+     5,
+     0.55
+    ],
+    [
+     "split",
+     [
+      1,
+      5
+     ],
+     0.45
+    ]
+   ],
+   [
+    [
+     "full",
+     6,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     7,
+     0.55
+    ],
+    [
+     "full",
+     8,
+     0.45
+    ]
+   ]
+  ],
+  "hook_pill": true,
+  "focus": {
+   "1": {
+    "y": 0.36
+   },
+   "2": {
+    "y": 0.47
+   },
+   "4": {
+    "y": 0.43,
+    "w": 0.8
+   },
+   "5": {
+    "y": 0.44,
+    "w": 0.85
+   }
+  },
+  "duration_s": 29.4,
+  "cover_scene": 1
+ }
+]
