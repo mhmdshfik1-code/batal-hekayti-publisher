@@ -226,10 +226,13 @@
   "title": "nv_r04a_قولي أهلاً",
   "video": "media/nv_r04a.mp4",
   "caption": "مين عنده عيل بيستخبى أول ما الضيوف يدخلوا؟ 🙈\nالحلقة الجاية: الصوت العالي.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
-  "status": "queued",
+  "status": "published",
   "cover": "media/nv_r04a_cover.jpg",
   "cover_youtube": "media/nv_r04a_cover_youtube.jpg",
-  "script": "v2/episodes/variants_2026-12-25.json"
+  "script": "v2/episodes/variants_2026-12-25.json",
+  "ig_mode": "url_cover",
+  "permalink": "https://www.instagram.com/reel/Dhix6bWp1_3/",
+  "fb_permalink": "https://www.facebook.com/reel/1205099421960316/"
  },
  {
   "id": "nv_r04b",
