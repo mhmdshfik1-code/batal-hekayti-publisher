@@ -1,0 +1,517 @@
+[
+ {
+  "id": "v3_ep05",
+  "title": "فطار المفاجأة",
+  "template": "مصيبة_شغالة",
+  "hook_test": true,
+  "hooks": [
+   "ماما، ماتدخليش المطبخ دلوقتي!",
+   "مين كسر البيض على الأرض؟!",
+   "فطار ماما طلع فيه ملح!",
+   "عمر وأمل دخلوا المطبخ لوحدهم!",
+   "ماما لسه نايمة… والمطبخ لأ!"
+  ],
+  "titles": [
+   "ماما ماتدخليش المطبخ",
+   "فطار بالملح",
+   "فطار المفاجأة",
+   "عمر وأمل في المطبخ",
+   "البيضة اللي وقعت",
+   "سكر ولا ملح",
+   "أول فطار لماما",
+   "المطبخ راح",
+   "تسلم إيديكم",
+   "نعمل الغدا كمان"
+  ],
+  "titles_pick": [
+   "ماما ماتبصّيش في المطبخ",
+   "فطار بالملح"
+  ],
+  "hook_text": "ماتدخليش!",
+  "cover_words": "المطبخ راح!",
+  "yt_title": "ماما ماتدخليش المطبخ 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "ماما، ماتدخليش المطبخ دلوقتي!"
+   },
+   {
+    "text": "عمر وأمل بيعملوا فطار مفاجأة لماما."
+   },
+   {
+    "text": "عمر كسر البيضة، بس على الأرض!"
+   },
+   {
+    "text": "وأمل حطت السكر، وطلع ملح!"
+   },
+   {
+    "text": "ماما داقت لقمة، وقالت: تسلم إيديكم يا حبايبي!"
+   },
+   {
+    "text": "وعمر سألها: نعمل الغدا كمان؟"
+   }
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "sfx": [
+   {
+    "at": 3,
+    "name": "bonk",
+    "card": "🥚 طاخ!",
+    "off": 1.4
+   }
+  ],
+  "caption": "إيه أغرب فطار عيالك عملوهولك؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "captions": "short",
+  "hook_pill": true,
+  "hook_top": 880,
+  "hook_secs": 1.7,
+  "focus": {},
+  "scenes": [
+   [
+    "omar",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, innocent worried smile, a little white flour on his hair, kitchen background, close-up"
+   ],
+   [
+    "amal",
+    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, wide surprised eyes, a smudge of white flour on her nose, kitchen background, close-up"
+   ],
+   [
+    "omar amal",
+    "standing behind a kitchen table with a big mixing bowl and scattered white flour, excited happy faces"
+   ],
+   [
+    "omar",
+    "standing on the left side of a kitchen looking at a cracked egg with yellow yolk on the floor far in front of him, hands on his cheeks, surprised open mouth, both feet flat on the floor"
+   ],
+   [
+    "amal",
+    "sprinkling white powder from a small plain jar into a bowl on a kitchen table, proud smile"
+   ],
+   [
+    "omar amal",
+    "standing next to a kitchen table with a plate of messy food, hopeful smiles, looking up"
+   ]
+  ],
+  "shots": [
+   [
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     0.6
+    ],
+    [
+     "full",
+     2,
+     0.4
+    ]
+   ],
+   [
+    [
+     "full",
+     3,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     1,
+     0.4
+    ],
+    [
+     "full",
+     4,
+     0.6
+    ]
+   ],
+   [
+    [
+     "full",
+     5,
+     0.55
+    ],
+    [
+     "split",
+     [
+      2,
+      5
+     ],
+     0.45
+    ]
+   ],
+   [
+    [
+     "full",
+     6,
+     0.6
+    ],
+    [
+     "full",
+     2,
+     0.4
+    ]
+   ],
+   [
+    [
+     "full",
+     1,
+     0.5
+    ],
+    [
+     "full",
+     3,
+     0.5
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "v3_ep06",
+  "title": "السكوت الغريب",
+  "template": "سؤال_للأم",
+  "hook_test": true,
+  "hooks": [
+   "البيت هادي مرة واحدة؟ إلحقي الحيطة!",
+   "عمر ساكت من ربع ساعة… ليه؟!",
+   "عمر قال: ولا حاجة! وأمل خرجت ملوّنة",
+   "وش أمل بقى لوحة!",
+   "السكوت في بيتنا مش بيطمّن!"
+  ],
+  "titles": [
+   "لما ابنك يسكت فجأة",
+   "ولا حاجة خالص",
+   "السكوت الغريب",
+   "أميرة ورسام",
+   "وش أمل ألوان",
+   "عمر الرسام",
+   "ماما والسكوت",
+   "الحيطة لسه",
+   "بتعمل إيه يا عمر",
+   "أمل الأميرة"
+  ],
+  "titles_pick": [
+   "لما ابنك يسكت فجأة",
+   "ولا حاجة خالص"
+  ],
+  "hook_text": "البيت هادي؟!",
+  "cover_words": "ولا حاجة خالص!",
+  "yt_title": "لما ابنك يسكت فجأة 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "البيت هادي مرة واحدة؟ إلحقي الحيطة!"
+   },
+   {
+    "text": "ماما نادت: يا عمر، بتعمل إيه جوه؟"
+   },
+   {
+    "text": "عمر قال: ولا حاجة خالص!"
+   },
+   {
+    "text": "وأمل خرجت، ووشها كله ألوان!"
+   },
+   {
+    "text": "عمر قال: دي أميرة يا ماما، وأنا الرسام!"
+   },
+   {
+    "text": "ولسه ماما ماشافتش الحيطة اللي وراه…"
+   }
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "sfx": [
+   {
+    "at": 4,
+    "name": "pop",
+    "card": "🎨 تا دا!",
+    "off": 0.9
+   }
+  ],
+  "caption": "آخر مرة ابنك سكت، لقيتي إيه؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "captions": "short",
+  "hook_pill": true,
+  "hook_top": 880,
+  "hook_secs": 1.7,
+  "focus": {},
+  "scenes": [
+   [
+    "omar",
+    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, innocent closed-mouth smile, eyes looking to the side, small dots of paint on his cheek, bedroom background, close-up"
+   ],
+   [
+    "amal",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, small colorful painted flowers on her cheeks, happy proud smile, both denim overall straps on her shoulders, bedroom background, close-up"
+   ],
+   [
+    "omar",
+    "peeking from behind a half-open bedroom door, innocent smile"
+   ],
+   [
+    "omar",
+    "holding a paint brush proudly next to a small table with watercolor paints, bedroom"
+   ],
+   [
+    "amal",
+    "standing in the middle of a tidy bedroom with small colorful painted flowers on her cheeks, arms spread wide, happy smile"
+   ],
+   [
+    "omar amal",
+    "standing side by side in front of a bedroom wall covered with colorful childish paint scribbles, guilty smiles"
+   ]
+  ],
+  "shots": [
+   [
+    [
+     "full",
+     1,
+     0.55
+    ],
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     0.45
+    ]
+   ],
+   [
+    [
+     "full",
+     3,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     5,
+     0.55
+    ],
+    [
+     "full",
+     2,
+     0.45
+    ]
+   ],
+   [
+    [
+     "split",
+     [
+      2,
+      1
+     ],
+     0.5
+    ],
+    [
+     "full",
+     4,
+     0.5
+    ]
+   ],
+   [
+    [
+     "full",
+     6,
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "v3_ep07",
+  "title": "عند تيتا بس",
+  "template": "مفارقة",
+  "hook_test": true,
+  "hooks": [
+   "عمر بياكل كل حاجة، عند تيتا بس!",
+   "تيتا بتحط إيه في الأكل؟!",
+   "في البيت لأ، وعند تيتا طبقين!",
+   "ليه الأكل عند تيتا أحلى؟",
+   "عمر مسح الطبق… عند تيتا!"
+  ],
+  "titles": [
+   "ليه ابنك بياكل عند تيتا بس",
+   "سر تيتا",
+   "عند تيتا بس",
+   "طبق تيتا",
+   "الملوخية لأ",
+   "عمر ومريلة ماما",
+   "في البيت لأ",
+   "تيتا حطت إيه",
+   "عمر الشيف",
+   "طبق تاني من فضلك"
+  ],
+  "titles_pick": [
+   "ليه ابنك بياكل عند تيتا بس",
+   "سر تيتا"
+  ],
+  "hook_text": "عند تيتا بس!",
+  "cover_words": "سر تيتا",
+  "yt_title": "ليه ابنك بياكل عند تيتا بس؟ 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "عمر بياكل كل حاجة، عند تيتا بس!"
+   },
+   {
+    "text": "في البيت: الملوخية لأ، والسلطة لأ!"
+   },
+   {
+    "text": "وعند تيتا مسح الطبق، وطلب تاني!"
+   },
+   {
+    "text": "ماما سألت: حطيتي فيها إيه؟"
+   },
+   {
+    "text": "أمل قالت: سابته يطبخ معاها!"
+   },
+   {
+    "text": "وتاني يوم، عمر لبس مريلة ماما…"
+   }
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "sfx": [
+   {
+    "at": 3,
+    "name": "pop",
+    "card": "🍽️ طبق تاني!",
+    "off": 1.6
+   }
+  ],
+  "caption": "ابنك كمان بياكل عند تيتا بس؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "captions": "short",
+  "hook_pill": true,
+  "hook_top": 880,
+  "hook_secs": 1.7,
+  "focus": {},
+  "scenes": [
+   [
+    "omar",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, cute pouting face with tightly closed lips, looking away from food, kitchen background, close-up"
+   ],
+   [
+    "omar",
+    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, very happy smile with full cheeks, dining room background, close-up"
+   ],
+   [
+    "omar",
+    "sitting at a dining table pushing away a plate of green food, stubborn face"
+   ],
+   [
+    "omar",
+    "sitting at a dining table holding up an empty clean plate, very happy smile"
+   ],
+   [
+    "amal",
+    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, knowing smile with one raised eyebrow, dining room background, close-up"
+   ],
+   [
+    "omar",
+    "standing on a kitchen floor wearing a big white kitchen apron over his clothes and holding a wooden spoon, proud smile"
+   ]
+  ],
+  "shots": [
+   [
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     0.6
+    ],
+    [
+     "full",
+     2,
+     0.4
+    ]
+   ],
+   [
+    [
+     "full",
+     3,
+     0.6
+    ],
+    [
+     "full",
+     1,
+     0.4
+    ]
+   ],
+   [
+    [
+     "full",
+     4,
+     1
+    ]
+   ],
+   [
+    [
+     "split",
+     [
+      5,
+      2
+     ],
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     5,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     6,
+     1
+    ]
+   ]
+  ]
+ }
+]
