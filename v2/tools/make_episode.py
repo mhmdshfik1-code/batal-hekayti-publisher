@@ -154,7 +154,7 @@ body{{margin:0;width:{W}px;height:{H}px;background:transparent;font-family:'Cair
 .h{{font-family:'Lalezar';font-size:84px;line-height:1.25;color:#c0663a;margin-top:40px}} .sub{{font-size:46px;color:#3b2a1a;font-weight:700;line-height:1.55;margin-top:14px}}
 .btn{{margin-top:40px;background:#c0663a;color:#fff;font-weight:900;font-size:56px;padding:18px 50px;border-radius:60px}} .off{{margin-top:26px;font-size:42px;color:#2e7d32;font-weight:900}}
 .small{{font-size:30px;color:#7a5a3a;margin-top:30px}}
-.sfx{{position:absolute;top:250px;left:0;right:0;text-align:center}} .sfx span{{display:inline-block;background:#fff;color:#c0663a;font-family:'Lalezar';font-size:70px;padding:10px 44px;border-radius:40px;border:6px solid #c0663a;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}}
+.sfx{{position:absolute;top:{CFG.get('sfx_top',250)}px;left:0;right:0;text-align:center}} .sfx span{{display:inline-block;background:#fff;color:#c0663a;font-family:'Lalezar';font-size:70px;padding:10px 44px;border-radius:40px;border:6px solid #c0663a;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}}
 .ask{{position:absolute;top:250px;left:60px;right:60px;text-align:center}} .ask span{{display:inline-block;background:#c0663a;color:#fff;font-weight:900;font-size:50px;line-height:1.4;padding:14px 44px;border-radius:50px;border:5px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.3)}}
 </style></head><body>{body}</body></html>"""
     J=[]
@@ -192,4 +192,4 @@ for j,(a,i) in enumerate(VO):
 lab=''.join(f'[v{j}]' for j in range(len(VO)))+''.join(f'[s{i}]' for i in range(k))
 fl.append(f'anullsrc=r=48000:cl=stereo,atrim=0:{T}[z];[z]{lab}amix=inputs={k+len(VO)+1}:normalize=0,loudnorm=I=-14:TP=-1.5[a]')
 subprocess.run(['ffmpeg','-v','error','-y','-i',vid]+ins+['-filter_complex',';'.join(fl),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-ar','48000','-b:a','192k','-t',str(T),'-movflags','+faststart',OUT],check=True)
-os.remove(vid); json.dump({'T':round(T,2),'sfx':[(round(a,2),n) for a,n,v in SFX]},open(OUT+'.json','w'),ensure_ascii=False); print('done',round(T,1),'s')
+os.remove(vid); json.dump({'T':round(T,2),'sfx':[(round(a,2),n) for a,n,v in SFX],'cards':[(round(a,2),round(b,2),c) for a,b,c in CARDS]},open(OUT+'.json','w'),ensure_ascii=False); print('done',round(T,1),'s')
