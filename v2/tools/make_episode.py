@@ -35,7 +35,7 @@ for i in range(NS):
     else: SEG.append(('img',i+1,a,t))
 a=t; t+=0.35
 for i in CFG["cta_spoken"]: VO.append((t,i)); t+=d[i]+0.25  # الدعوة مكتوبة على الكارت، من غير ترجمة
-t+=1.0; SEG.append(('end',None,a,t)); T=t
+t+=CFG.get('end_hold',0.35); SEG.append(('end',None,a,t)); T=t
 SFX=[]
 for k,s in enumerate(SEG):
     if k and CFG.get('page_flip',False): SFX.append((s[2]-0.1,'تقليب_ورق',0.4))
