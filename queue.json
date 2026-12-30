@@ -271,10 +271,13 @@
   "video": "media/v3_ep01.mp4",
   "caption": "ماما بتقول «خمس دقايق ونمشي»… وبتمشوا بعد قد إيه؟ 😂\nالشاي خلص؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
-  "status": "queued",
+  "status": "published",
   "cover": "media/v3_ep01_cover.jpg",
   "cover_youtube": "media/v3_ep01_cover_youtube.jpg",
-  "script": "v3/episodes/scout_2026-12-27.json"
+  "script": "v3/episodes/scout_2026-12-27.json",
+  "ig_mode": "url_cover",
+  "permalink": "https://www.instagram.com/reel/DhlWnSeizm4/",
+  "fb_permalink": "https://www.facebook.com/reel/1865478457827093/"
  },
  {
   "id": "v3_ep02",
