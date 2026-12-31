@@ -243,10 +243,13 @@
   "title": "nv_r04b_قطة الجيران",
   "video": "media/nv_r04b.mp4",
   "caption": "قطة صغيرة… ورعب كبير 😹 مين في بيتكم بيخاف من القطط؟\nالحلقة الجاية: القطة رجعت.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
-  "status": "queued",
+  "status": "published",
   "cover": "media/nv_r04b_cover.jpg",
   "cover_youtube": "media/nv_r04b_cover_youtube.jpg",
-  "script": "v2/episodes/variants_2026-12-25.json"
+  "script": "v2/episodes/variants_2026-12-25.json",
+  "ig_mode": "url_cover",
+  "permalink": "https://www.instagram.com/reel/Dhn7Z3FssNW/",
+  "fb_permalink": "https://www.facebook.com/reel/1195838306189780/"
  },
  {
   "id": "nv_r04c",
