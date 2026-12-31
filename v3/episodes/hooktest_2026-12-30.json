@@ -24,7 +24,7 @@
    "نعمل الغدا كمان"
   ],
   "titles_pick": [
-   "ماما ماتبصّيش في المطبخ",
+   "ماما ماتدخليش المطبخ",
    "فطار بالملح"
   ],
   "hook_text": "ماتدخليش!",
@@ -74,9 +74,21 @@
   "caption": "إيه أغرب فطار عيالك عملوهولك؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "captions": "short",
   "hook_pill": true,
-  "hook_top": 880,
+  "hook_top": 900,
   "hook_secs": 1.7,
-  "focus": {},
+  "focus": {
+   "1": {
+    "y": 0.36
+   },
+   "2": {
+    "w": 0.62,
+    "y": 0.26
+   },
+   "5": {
+    "w": 0.7,
+    "y": 0.3
+   }
+  },
   "scenes": [
    [
     "omar",
@@ -84,7 +96,7 @@
    ],
    [
     "amal",
-    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, wide surprised eyes, a smudge of white flour on her nose, kitchen background, close-up"
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, wide surprised eyes, open surprised mouth, clean smooth face, both denim overall straps on her shoulders over the striped shirt, kitchen background, close-up"
    ],
    [
     "omar amal",
@@ -100,7 +112,7 @@
    ],
    [
     "omar amal",
-    "standing next to a kitchen table with a plate of messy food, hopeful smiles, looking up"
+    "standing next to a kitchen table with a plate of messy food, hopeful smiles, looking up, hands clasped together in front, empty hands, no flashlight"
    ]
   ],
   "shots": [
@@ -177,7 +189,9 @@
      0.5
     ]
    ]
-  ]
+  ],
+  "sfx_top": 1000,
+  "duration_s": 26.95
  },
  {
   "id": "v3_ep06",
@@ -254,13 +268,13 @@
   "caption": "آخر مرة ابنك سكت، لقيتي إيه؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "captions": "short",
   "hook_pill": true,
-  "hook_top": 880,
+  "hook_top": 1070,
   "hook_secs": 1.7,
   "focus": {},
   "scenes": [
    [
     "omar",
-    "head and shoulders of a small child with a round chubby childish face and big eyes, same cartoon proportions as the reference sheet, innocent closed-mouth smile, eyes looking to the side, small dots of paint on his cheek, bedroom background, close-up"
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, innocent closed-mouth smile, eyes looking to the side, one wide green paint stroke on his left cheek and one wide purple paint stroke on his right cheek, bedroom background, close-up"
    ],
    [
     "amal",
@@ -268,11 +282,11 @@
    ],
    [
     "omar",
-    "peeking from behind a half-open bedroom door, innocent smile"
+    "peeking from behind a half-open bedroom door, both hands hidden behind his back, no flashlight, innocent smile"
    ],
    [
     "omar",
-    "holding a paint brush proudly next to a small table with watercolor paints, bedroom"
+    "holding one single paint brush with blue paint on its tip, next to a small table with watercolor paints, bedroom, daylight, no flashlight, proud smile"
    ],
    [
     "amal",
@@ -347,7 +361,9 @@
      1
     ]
    ]
-  ]
+  ],
+  "sfx_top": 1000,
+  "duration_s": 26.78
  },
  {
   "id": "v3_ep07",
@@ -388,10 +404,10 @@
     "text": "في البيت: الملوخية لأ، والسلطة لأ!"
    },
    {
-    "text": "وعند تيتا مسح الطبق، وطلب تاني!"
+    "text": "وعند تيتا خلّص الطبق كله، وطلب تاني!"
    },
    {
-    "text": "ماما سألت: حطيتي فيها إيه؟"
+    "text": "ماما سألت تيتا: إيه السر؟"
    },
    {
     "text": "أمل قالت: سابته يطبخ معاها!"
@@ -424,9 +440,19 @@
   "caption": "ابنك كمان بياكل عند تيتا بس؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "captions": "short",
   "hook_pill": true,
-  "hook_top": 880,
+  "hook_top": 900,
   "hook_secs": 1.7,
-  "focus": {},
+  "focus": {
+   "1": {
+    "y": 0.36
+   },
+   "2": {
+    "y": 0.36
+   },
+   "5": {
+    "y": 0.36
+   }
+  },
   "scenes": [
    [
     "omar",
@@ -450,7 +476,7 @@
    ],
    [
     "omar",
-    "standing on a kitchen floor wearing a big white kitchen apron over his clothes and holding a wooden spoon, proud smile"
+    "standing on a kitchen floor wearing a big white kitchen apron over his clothes, holding one wooden spoon with both hands, no flashlight, proud smile"
    ]
   ],
   "shots": [
@@ -512,6 +538,8 @@
      1
     ]
    ]
-  ]
+  ],
+  "sfx_top": 250,
+  "duration_s": 28.05
  }
 ]
