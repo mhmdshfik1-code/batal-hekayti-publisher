@@ -1,0 +1,1550 @@
+{
+ "date": "2026-12-31",
+ "channels": [
+  {
+   "name": "حكايتي انيميشن Aya animation",
+   "url": "https://www.youtube.com/channel/UCkR3z-7bDRNqdtsIb7JmyQQ",
+   "lang": "ar",
+   "source": "yt-dlp",
+   "n": 20,
+   "median_views": 1100000.0
+  },
+  {
+   "name": "فلوشة falosha",
+   "url": "https://www.youtube.com/channel/UC6lDy_fpiDS6unpvbuI2DLg",
+   "lang": "ar",
+   "source": "yt-dlp",
+   "n": 20,
+   "median_views": 14500.0
+  },
+  {
+   "name": "Yaa ياء",
+   "url": "https://www.youtube.com/channel/UCQcNOqYNemTcN7TLCMwTaHQ",
+   "lang": "ar",
+   "source": "yt-dlp",
+   "n": 15,
+   "median_views": 1200
+  },
+  {
+   "name": "زاد الحروف (زين وزينة)",
+   "url": "https://www.youtube.com/channel/UCvr9YT7AwMTxKDqou3e_OUQ",
+   "lang": "ar",
+   "source": "yt-dlp",
+   "n": 20,
+   "median_views": 5050.0
+  },
+  {
+   "name": "حواديت ماما دودو",
+   "url": "https://www.youtube.com/channel/UCwks61xigIFN5Acx4ybT16w",
+   "lang": "ar",
+   "source": "yt-dlp",
+   "n": 20,
+   "median_views": 3500.0
+  },
+  {
+   "name": "Two Kinds of Parents",
+   "url": "https://www.youtube.com/channel/UCuXX_CzKAt66RVHQObmI_Og",
+   "lang": "en",
+   "source": "yt-dlp",
+   "n": 20,
+   "median_views": 2000000.0
+  },
+  {
+   "name": "clomation",
+   "url": "https://www.youtube.com/channel/UClg21v5ZecyOxLNWQqO8-IA",
+   "lang": "ar",
+   "source": "yt-dlp",
+   "n": 20,
+   "median_views": 11500.0
+  },
+  {
+   "name": "Ricky Animates",
+   "url": "https://www.youtube.com/channel/UC3Z9Oc3ThgqNLVzHOSxG5Eg",
+   "lang": "en",
+   "source": "yt-dlp",
+   "n": 20,
+   "median_views": 1900.0
+  }
+ ],
+ "dropped": [
+  {
+   "name": "مصر بالكرتون",
+   "n": 20,
+   "errors": [
+    "وسيطها 54.5 مشاهدة (أقل من 100)"
+   ]
+  },
+  {
+   "name": "Toddler Drama",
+   "n": 3,
+   "errors": [
+    "ERROR: [youtube:tab] UCoP6zNuGlLV-_O6_CpsAVsQ: This channel does not have a videos tab"
+   ]
+  },
+  {
+   "name": "Curl Crisis",
+   "n": 4,
+   "errors": [
+    "ERROR: [youtube:tab] UC3dDAZRHQ_J61-eKGBauj-w: This channel does not have a videos tab"
+   ]
+  },
+  {
+   "name": "Mom's Little Moments",
+   "n": 2,
+   "errors": [
+    "ERROR: [youtube:tab] UCsfG_mIlxM6yRDjNfOEjiHQ: This channel does not have a videos tab"
+   ]
+  },
+  {
+   "name": "دار الحكايات للأطفال",
+   "n": 13,
+   "errors": [
+    "احتياطي: كملنا 8"
+   ]
+  }
+ ],
+ "top5_3x": [
+  {
+   "id": "a6x41OnBMlQ",
+   "title": "5- The Prophetic Biography | How did the secret call begin? And what is the story of the revelation?",
+   "views": 69000,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 19.71
+  },
+  {
+   "id": "7A-_ApFdLtI",
+   "title": "اداب الطعام للاطفال",
+   "views": 19000,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 5.43
+  },
+  {
+   "id": "scxuxrkgWWE",
+   "title": "Every Name Only Works a Thousand Times 🔢... #shorts #animation #story",
+   "views": 9500,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 5.0
+  },
+  {
+   "id": "3aT_yhDUFeI",
+   "title": "In Our Town, You Pay With Compliments 🪙... #shorts #animation #story",
+   "views": 8000,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 4.21
+  },
+  {
+   "id": "_IcSZgjpqeI",
+   "title": "بنات لعبوا لعبة الويجا في سكن طالبات وهذا ما حدث لهم ! قصص رعب انيميشن",
+   "views": 4500000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 4.09
+  }
+ ],
+ "all": [
+  {
+   "id": "a6x41OnBMlQ",
+   "title": "5- The Prophetic Biography | How did the secret call begin? And what is the story of the revelation?",
+   "views": 69000,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 19.71
+  },
+  {
+   "id": "7A-_ApFdLtI",
+   "title": "اداب الطعام للاطفال",
+   "views": 19000,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 5.43
+  },
+  {
+   "id": "scxuxrkgWWE",
+   "title": "Every Name Only Works a Thousand Times 🔢... #shorts #animation #story",
+   "views": 9500,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 5.0
+  },
+  {
+   "id": "3aT_yhDUFeI",
+   "title": "In Our Town, You Pay With Compliments 🪙... #shorts #animation #story",
+   "views": 8000,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 4.21
+  },
+  {
+   "id": "_IcSZgjpqeI",
+   "title": "بنات لعبوا لعبة الويجا في سكن طالبات وهذا ما حدث لهم ! قصص رعب انيميشن",
+   "views": 4500000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 4.09
+  },
+  {
+   "id": "KboDer15OP0",
+   "title": "The Tooth Fairy Owes Me $14 🦷... #shorts #animation #story",
+   "views": 6400,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 3.37
+  },
+  {
+   "id": "u4UVyvhMoBw",
+   "title": "قصة الرضيعة السورية التي ولدت في الزلزال | حكايتي انيميشن",
+   "views": 3600000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 3.27
+  },
+  {
+   "id": "ZyRdZ4EWKOM",
+   "title": "ماما: هاتها أشيلها لك 😂💸 #shorts #storytime #animation",
+   "views": 37000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 3.22
+  },
+  {
+   "id": "9NzVzmBgqW8",
+   "title": "Moms Who Always Pick The Little One 💔 #shorts",
+   "views": 6000000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 3.0
+  },
+  {
+   "id": "OpOCgn7GsRA",
+   "title": "أمك لما تقول \"هنخرج دلوقتي\" 😂 #storytime #animation",
+   "views": 34000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 2.96
+  },
+  {
+   "id": "5LDeDVZpQRg",
+   "title": "He's Been Playing Freeze Tag Since 1962 🧊... #shorts #animation #story",
+   "views": 5600,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 2.95
+  },
+  {
+   "id": "92X_wG4uW_U",
+   "title": "ماما قالت ١٠ دقايق بس 😂⏰ #shorts #storytime #animation",
+   "views": 33000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 2.87
+  },
+  {
+   "id": "hK0rxFCA-dA",
+   "title": "حدوتة جديدة مفيدة | اياد هيعمل ايه مع اللصوص | اسرار البيوت ماتتقلش لحد @Hawadet-Mama-Dodo",
+   "views": 10000,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 2.86
+  },
+  {
+   "id": "zn9ARCxkrnU",
+   "title": "My Mom Secretly Goes to Mom School 🎒... #shorts #animation #story",
+   "views": 5300,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 2.79
+  },
+  {
+   "id": "UZpOTn2Ei44",
+   "title": "She Sent Every Friend Away 💔 #shorts",
+   "views": 5500000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 2.75
+  },
+  {
+   "id": "k2ZWvcAJYKQ",
+   "title": "She Blamed The Wrong Daughter 💔 #shorts",
+   "views": 5500000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 2.75
+  },
+  {
+   "id": "E2EJzkDJmdo",
+   "title": "أمي وأنا صغيرة 😭 #shorts",
+   "views": 39000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 2.69
+  },
+  {
+   "id": "3LAeESGE9L4",
+   "title": "أمي شلون تفكر راح نعاملها بس تكبر 😭 #shorts",
+   "views": 39000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 2.69
+  },
+  {
+   "id": "a1zPDEIFLaI",
+   "title": "9- السيرة النبوية | هجرة المسلمين إلى الحبشة وقصة النجاشي وجعفر بن أبي طالب",
+   "views": 9200,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 2.63
+  },
+  {
+   "id": "u1phfwINJiw",
+   "title": "أمي وهي تدور الكاسات في البيت 😭 #shorts",
+   "views": 38000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 2.62
+  },
+  {
+   "id": "pp46CZnuiWA",
+   "title": "أنا مش جعان!!🤣🤣",
+   "views": 30000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 2.61
+  },
+  {
+   "id": "r5YDUDsLP7I",
+   "title": "أمك لما تقول عشر دقايق!",
+   "views": 30000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 2.61
+  },
+  {
+   "id": "y6M3Xt5o-F4",
+   "title": "Every Promise Ties a Red String to You 🧵... #shorts #animation #story",
+   "views": 4900,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 2.58
+  },
+  {
+   "id": "wKPGEdMNrYg",
+   "title": "دمية لابوبو الشيطانية حذرتهم منها لكنهم لم يصدقوني !! حكايتي انيميشن | قصص رعب انيميشن",
+   "views": 2500000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 2.27
+  },
+  {
+   "id": "tHHVL_bFl9Q",
+   "title": "الفيضان - الحلقة 9 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 11000,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 2.18
+  },
+  {
+   "id": "TbaHmoZHOW4",
+   "title": "My Reflection Quit 🪞... #shorts #animation #story",
+   "views": 4000,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 2.11
+  },
+  {
+   "id": "yQtK7d042So",
+   "title": "The Second You Sit Down, Mom Walks In 😭 #shorts",
+   "views": 4100000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 2.05
+  },
+  {
+   "id": "Iu8u1zmICK0",
+   "title": "أمي لما تشوفني مضايقة 😭 #shorts",
+   "views": 29000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 2.0
+  },
+  {
+   "id": "UXEhunP0lew",
+   "title": "أمي لما أترك القدر ينقع 😭 #shorts",
+   "views": 28000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 1.93
+  },
+  {
+   "id": "j96oHjv2RkA",
+   "title": "جربنا تحضير القرين وهذا ما حدث لنا !! قصص رعب انيميشن | حكايتي انيميشن",
+   "views": 2100000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 1.91
+  },
+  {
+   "id": "ig7e6zpECio",
+   "title": "حدوتة لعبة كريم | حدوتة قبل النوم @Hawadet-Mama-Dodo",
+   "views": 6700,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 1.91
+  },
+  {
+   "id": "fI_f2J42CoA",
+   "title": "رحت أجيب الطبق من أم أحمد… ومارجعتش 😂 | الجزء ٢ #shorts",
+   "views": 22000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 1.91
+  },
+  {
+   "id": "q0X5h4AlnBI",
+   "title": "فتحت علبة العيدية بتاعة ماما… 😱 | الجزء ٢ #shorts #storytime #animation",
+   "views": 21000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 1.83
+  },
+  {
+   "id": "kL0NflHleds",
+   "title": "She Never Read The Last Line 🎄💔 #shorts",
+   "views": 3600000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 1.8
+  },
+  {
+   "id": "8EYel_0-_2E",
+   "title": "هدية عنبر - الحلقة 7 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 9000,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.78
+  },
+  {
+   "id": "l_rwLX3KM18",
+   "title": "حواديت ماما دودو | السر اللي كان هيأذي ياسين | قصة مؤثرة للأطفال عن الصدق والشجاعة",
+   "views": 6200,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 1.77
+  },
+  {
+   "id": "VUF5kF8zYNs",
+   "title": "أمي إذا نصحتها بس هي ما تقدر تتفق 😭 #shorts",
+   "views": 25000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 1.72
+  },
+  {
+   "id": "bKmYpYdLFQ4",
+   "title": "حالتي مع أمي بسبب الذكاء الإصطناعي 😭 #shorts",
+   "views": 25000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 1.72
+  },
+  {
+   "id": "omrdHKQthpc",
+   "title": "عصفور نورة - الحلقة 8 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 8600,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.7
+  },
+  {
+   "id": "t1pcNJFiNWM",
+   "title": "She's Not In Any Photo. 💔 #shorts",
+   "views": 3400000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 1.7
+  },
+  {
+   "id": "vMxlFe7YTNA",
+   "title": "A Woman Hears the Call to Prayer at Midnight: A True Story | Animated Horror Stories",
+   "views": 1800000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 1.64
+  },
+  {
+   "id": "OdMH427plyU",
+   "title": "صورة جدي - الحلقة 6 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 7800,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.54
+  },
+  {
+   "id": "iaEGja2J9rI",
+   "title": "صورة جدي - الحلقة 6 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 7200,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.43
+  },
+  {
+   "id": "AhtFc5hTZ6g",
+   "title": "The Dark Is Scared of Me 🌚... #shorts #animation #story",
+   "views": 2700,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 1.42
+  },
+  {
+   "id": "_I4L3VJQFYg",
+   "title": "In Our Town, Echoes Come Back the Next Day 📢... #shorts #animation #story",
+   "views": 2700,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 1.42
+  },
+  {
+   "id": "TP3B9FR5HH0",
+   "title": "الفيضان - الحلقة 9 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 6900,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.37
+  },
+  {
+   "id": "sqNzMBfEDBg",
+   "title": "حدوتة البطة القبيحة |حواديت ماما دودو",
+   "views": 4800,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 1.37
+  },
+  {
+   "id": "RZUPnfz-YuQ",
+   "title": "شقة الفنانة ذكري المسكونة | قصص رعب انيميشن",
+   "views": 1500000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 1.36
+  },
+  {
+   "id": "GaDGgc-eocc",
+   "title": "أمي فجأة بدون سبب 😭 #shorts",
+   "views": 19000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 1.31
+  },
+  {
+   "id": "LG-OxRqJFDw",
+   "title": "POV: Your Mom Goes Through Your Stuff 😶 #shorts",
+   "views": 2600000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 1.3
+  },
+  {
+   "id": "igwhGBK9ksY",
+   "title": "أول يوم أجازة؟ الساعة ستة! 😂 #storytime #animation",
+   "views": 15000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 1.3
+  },
+  {
+   "id": "kj1Bnp6pv1w",
+   "title": "1. The Prophetic Biography | The Well of Zamzam and Abdul Muttalib's Vow... What happened in Mecc...",
+   "views": 4500,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 1.29
+  },
+  {
+   "id": "3zv0DHzS8Xs",
+   "title": "هل اصحابي بيحبوني ؟  حسن الظن بالناس | اجتنبوا كثيرا من الظن | حواديت ماما دودو @Hawadet-Mama-Dodo",
+   "views": 4400,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 1.26
+  },
+  {
+   "id": "r1TyIoOnxF0",
+   "title": "غلطة واحدة ويموت! الصقر الشاهين بيصطاد إزاي؟ 🦅 الجزء 2",
+   "views": 1500,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.25
+  },
+  {
+   "id": "2QKvOTg9wj8",
+   "title": "غلطة واحدة ويموت! سر جسم الصقر الشاهين 🦅 الجزء 1",
+   "views": 1500,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.25
+  },
+  {
+   "id": "hetO3Ur75Vw",
+   "title": "خمس دقايق!! #storytime #animation",
+   "views": 14000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 1.22
+  },
+  {
+   "id": "KbbyAS7zuoQ",
+   "title": "هدية عنبر - الحلقة 7 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 6100,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.21
+  },
+  {
+   "id": "pT86a9khlq4",
+   "title": "She Never Got Her Wish 💔 #shorts",
+   "views": 2400000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 1.2
+  },
+  {
+   "id": "6DygE5EofJ8",
+   "title": "قصص عن اماكن مسكونة حكايتي انيميشن | قصص رعب انيميشن",
+   "views": 1300000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 1.18
+  },
+  {
+   "id": "pTNYIThnyh4",
+   "title": "kosta kecmanovic real animated story",
+   "views": 1300000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 1.18
+  },
+  {
+   "id": "FwiiGZVMbBU",
+   "title": "أمي باعتني بلحظة 😭 #shorts",
+   "views": 17000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 1.17
+  },
+  {
+   "id": "W6v-HX-6t4s",
+   "title": "النهارده بالذات.. ما تفتحش الشباك! 😷 تلوّث الهوا في القاهرة #shorts",
+   "views": 1400,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.17
+  },
+  {
+   "id": "CJ7OnSmGX80",
+   "title": "صورة جدي - الحلقة 6 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 5900,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.17
+  },
+  {
+   "id": "NFaUG8kHbtM",
+   "title": "٦- السيرة النبوية | البداية كانت سرًا.. من أول من آمن بالنبي ﷺ؟",
+   "views": 4100,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 1.17
+  },
+  {
+   "id": "obb9iqUirVM",
+   "title": "Her Stepmom Never Gave Up 💜 #shorts",
+   "views": 2300000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 1.15
+  },
+  {
+   "id": "kcGzEP09_L0",
+   "title": "كانوا بيحبوا حواجبهم عشان القطط!؟ 🐈 #storytime #animation",
+   "views": 13000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 1.13
+  },
+  {
+   "id": "DVMlXT7pGPg",
+   "title": "Our Class President Is a Goose 🪿... #shorts #animation #story",
+   "views": 2100,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 1.11
+  },
+  {
+   "id": "MIDb8kXaOo0",
+   "title": "لما أمي تنظف البيت 😭 #shorts",
+   "views": 16000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 1.1
+  },
+  {
+   "id": "duiaOsHMAy4",
+   "title": "فتاة تقفز من سيارة اوبر والسبب !! قصة حقيقية حكايتي انيميشن",
+   "views": 1200000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 1.09
+  },
+  {
+   "id": "xITAPUe3uWQ",
+   "title": "Pregnant with My Twin Sister: A True Story | My Animated Story",
+   "views": 1200000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 1.09
+  },
+  {
+   "id": "uUVMnTLo5Io",
+   "title": "هدية عنبر - الحلقة 7 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 5500,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.09
+  },
+  {
+   "id": "FSh7qVNlWU4",
+   "title": "سيبه.. أنا بتفرّج! 😂 أبوك لما تطفي عليه التليفزيون | كرتون مصري",
+   "views": 1300,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.08
+  },
+  {
+   "id": "Lm17TeSeoq4",
+   "title": "خد أمك معاك 😅 كل مكالمة مع بابا | كرتون مصري",
+   "views": 1300,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.08
+  },
+  {
+   "id": "gPsPxLnnz8E",
+   "title": "صورة جدي - الحلقة 6 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 5100,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 1.01
+  },
+  {
+   "id": "cuROYvNtxCY",
+   "title": "غلطة واحدة ويموت! خمّن مين الوحش ده قبل ما الفرو يظهر 😳",
+   "views": 1200,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.0
+  },
+  {
+   "id": "tKdDPkPVoLM",
+   "title": "خمس دقايق موبايل بس 😅 قبل ما أنام | كرتون مصري",
+   "views": 1200,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.0
+  },
+  {
+   "id": "evPPEloZ__4",
+   "title": "حاولنا نبني صقر.. ووقع 3 مرات! 🦅 هيطير في الرابعة؟",
+   "views": 1200,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.0
+  },
+  {
+   "id": "ylNLMt9ZkKU",
+   "title": "ساعة ماما دايمًا سابقة ⏰ كل بيت مصري | كرتون مصري",
+   "views": 1200,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.0
+  },
+  {
+   "id": "wQQLU7E1XD8",
+   "title": "ابن المؤذية | الحارة كلها بتجري وراك! Ibn al Moazia #shorts",
+   "views": 1200,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 1.0
+  },
+  {
+   "id": "0OZJbdG9gCQ",
+   "title": "When Mom Yells \"DINNER'S READY!\" And It's Not 💀 #shorts",
+   "views": 2000000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 1.0
+  },
+  {
+   "id": "QAIFMcZe4G8",
+   "title": "She Broke Grandma's Ornament 🎄 #shorts",
+   "views": 2000000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 1.0
+  },
+  {
+   "id": "m6ka5AE_e8M",
+   "title": "فعل الخير - الحلقة 11 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 5000,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.99
+  },
+  {
+   "id": "_g6n7n9SbAw",
+   "title": "Same Mom. Two Daughters. 💔 #shorts",
+   "views": 1900000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.95
+  },
+  {
+   "id": "10ucB1TlU1c",
+   "title": "سالم والكلب الصغير - الحلقة 10 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 4700,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.93
+  },
+  {
+   "id": "BZAwJ3PtvJw",
+   "title": "إمتى هنفرح بيكي؟ 🎈 أسئلة كل عزومة | كرتون مصري",
+   "views": 1100,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 0.92
+  },
+  {
+   "id": "scN7ernGEeo",
+   "title": "رجل عاد من الموت ليحكي ما حدث معه !! قصة حقيقية حكايتي انيميشن",
+   "views": 1000000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.91
+  },
+  {
+   "id": "sKKDZKTi9Sc",
+   "title": "The Haunted House Horror Animation Stories | Hekayati Animation",
+   "views": 997000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.91
+  },
+  {
+   "id": "PxROvkvMuI0",
+   "title": "ذهبنا لفلسطين لزياردة جدتي وهذا ما حدث !! قصة حقيقية حكايتي انيميشن",
+   "views": 1000000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.91
+  },
+  {
+   "id": "XrsY8AYVGig",
+   "title": "الفندق المسكون قصص رعب انيميشن | حكايتي انيميشن",
+   "views": 1000000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.91
+  },
+  {
+   "id": "I4cta25eCx8",
+   "title": "أمي إذا انسدحت بالصالة 😭 #shorts",
+   "views": 13000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.9
+  },
+  {
+   "id": "75QGTnUouEI",
+   "title": "Every Lie Turns Into a Balloon 🎈... #shorts #animation #story",
+   "views": 1700,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.89
+  },
+  {
+   "id": "MExbdIob-A8",
+   "title": "Dark Web Victim: A True Story | Animated Horror Stories",
+   "views": 970000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.88
+  },
+  {
+   "id": "1ArnBqyvbbA",
+   "title": "أم ارادت التخلص من ابنها وهذا ما حدث | قصة حقيقية | حكايتي انيميشن",
+   "views": 965000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.88
+  },
+  {
+   "id": "i8N3ZuaKVOY",
+   "title": "هبدأ مذاكرة الساعة ٩ بالظبط 😂📚 #shorts #storytime #animation",
+   "views": 10000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.87
+  },
+  {
+   "id": "A9FCLHaK7Ew",
+   "title": "الفيضان - الحلقة 9 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 4300,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.85
+  },
+  {
+   "id": "Puge5gf13I0",
+   "title": "I Got the Wrong Kid's Dream 📦... #shorts #animation #story",
+   "views": 1600,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.84
+  },
+  {
+   "id": "zqUuRAvW9u8",
+   "title": "My Terrifying Experience with Sleep Paralysis: A True Story | Animated Horror Stories",
+   "views": 908000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.83
+  },
+  {
+   "id": "-eBS4F9YEqU",
+   "title": "أمي بعد ما عطتني الأمان وقلت لها مصيبتي 😭 #shorts",
+   "views": 12000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.83
+  },
+  {
+   "id": "xz9i4Hwv1gQ",
+   "title": "البنت إذا شافت دراجة نارية تنسرق 😭 #shorts",
+   "views": 12000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.83
+  },
+  {
+   "id": "33ngNF8kJ5w",
+   "title": "حواديت ماما دودو  | حدوتة سارق الخبز",
+   "views": 2900,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.83
+  },
+  {
+   "id": "44aFWz6_R6M",
+   "title": "عصفور نورة - الحلقة 8 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 4100,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.81
+  },
+  {
+   "id": "db2h_p0lHsY",
+   "title": "He Wanted a Son 💔 #shorts",
+   "views": 1600000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.8
+  },
+  {
+   "id": "dX_ywF0jxOk",
+   "title": "There's a Museum of My Embarrassing Moments 🏛️... #shorts #animation #story",
+   "views": 1500,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.79
+  },
+  {
+   "id": "KIwK1fK8WSs",
+   "title": "There's a Snowman in Our Freezer ⛄... #shorts #animation #story",
+   "views": 1500,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.79
+  },
+  {
+   "id": "wEoxmUDfoHY",
+   "title": "My Homework Ate My Dog 📚... #shorts #animation #story",
+   "views": 1500,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.79
+  },
+  {
+   "id": "LMfaoc3rtdo",
+   "title": "طب لو قمت وجبته لك!! #animation #storytime",
+   "views": 9000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.78
+  },
+  {
+   "id": "wTCIeF11maU",
+   "title": "أمي فجأة بدون سبب 😭 #shorts",
+   "views": 11000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.76
+  },
+  {
+   "id": "p0qo3ezxFBg",
+   "title": "لما كنت انام عند خالتي وأنا صغيرة 😭#shorts",
+   "views": 11000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.76
+  },
+  {
+   "id": "xutJxSpuSrI",
+   "title": "She Taught Me This When I Was 5 🤍 #shorts",
+   "views": 1500000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.75
+  },
+  {
+   "id": "sYgzMEByV9k",
+   "title": "بنت كل ما تقوله يتحقق !! حكايتي انيميشن",
+   "views": 810000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.74
+  },
+  {
+   "id": "OjsUarf_nBo",
+   "title": "My Cat and I Switched Jobs 🐱... #shorts #animation #story",
+   "views": 1400,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.74
+  },
+  {
+   "id": "1j2cL2vrmek",
+   "title": "أمي إذا استخدمت شاحنها 😭#shorts",
+   "views": 10000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.69
+  },
+  {
+   "id": "tkPdFq8w7e8",
+   "title": "سالم والكلب الصغير - الحلقة 10 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 3400,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.67
+  },
+  {
+   "id": "sx2HjB7nKco",
+   "title": "ابعتها لأرخم واحد تعرفه 😂 لعبة ابن المؤذية",
+   "views": 752,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 0.63
+  },
+  {
+   "id": "1VZ-Hft-lQ8",
+   "title": "فعل الخير - الحلقة 11 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 3200,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.63
+  },
+  {
+   "id": "tIcKCrXIySI",
+   "title": "٧- السيرة النبوية | دعوة النبي ﷺ على جبل الصفا.. ماذا فعل أبو لهب وزوجته؟",
+   "views": 2200,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.63
+  },
+  {
+   "id": "BMCR9a6ar5M",
+   "title": "True Scary Stories Told by Followers | Hekayati Animation",
+   "views": 665000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.6
+  },
+  {
+   "id": "yxmy1KOpbrE",
+   "title": "Your Sister \"Borrows\" Your Clothes 😤 #shorts",
+   "views": 1200000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.6
+  },
+  {
+   "id": "cuZ7UJqQtSE",
+   "title": "Popcorn Gun vs Giant Duck 🍿🦆... #shorts #animation #game",
+   "views": 1100,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.58
+  },
+  {
+   "id": "_oBzHrQqgfM",
+   "title": "DO NOT Let It Touch the Button 🔴... #shorts #animation #game",
+   "views": 1100,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.58
+  },
+  {
+   "id": "RacZNX2-2Hc",
+   "title": "Gravity Takes Sundays Off 🪂... #shorts #animation #story",
+   "views": 1100,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.58
+  },
+  {
+   "id": "5tQZbq0xsu0",
+   "title": "سالم والكلب الصغير - الحلقة 10 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 2900,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.57
+  },
+  {
+   "id": "Q2D28c7H4Bc",
+   "title": "أمي إذا دعت على أحد وما ندري ندعي معاها ولا نسكت 😭#shorts",
+   "views": 8000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.55
+  },
+  {
+   "id": "qjiJCR4OK3g",
+   "title": "أمي فجأة بدون مقدمات 😭 #shorts",
+   "views": 8000,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.55
+  },
+  {
+   "id": "r7unsyhzyOM",
+   "title": "He Missed Every Dinner. 💔 #shorts",
+   "views": 1100000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.55
+  },
+  {
+   "id": "e6rIk-wzTfI",
+   "title": "٨- السيرة النبوية | ماذا حدث بعد رفض قريش دعوة النبي ﷺ؟ بداية مواجهة المؤمنين",
+   "views": 1900,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.54
+  },
+  {
+   "id": "3cwPQs7dypA",
+   "title": "Sisters Who Shared One Room 🧸 #shorts",
+   "views": 1000000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.5
+  },
+  {
+   "id": "IJ6Rl0edsO0",
+   "title": "الضفدعة اللي بتخلّف من ضهرها! عيالها جوّه جلدها 😳🐸",
+   "views": 585,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 0.49
+  },
+  {
+   "id": "_AsqMjyrpos",
+   "title": "The Ice Cream Truck That Only Comes at 3 AM 🍦... #shorts #animation #story",
+   "views": 903,
+   "tab": "shorts",
+   "channel": "Ricky Animates",
+   "channel_median": 1900.0,
+   "multiple": 0.48
+  },
+  {
+   "id": "JbG9iLj4jSY",
+   "title": "٢- السيرة النبوية | عام الفيل ومولد النبي ﷺ.. وقصة حليمة السعدية",
+   "views": 1600,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.46
+  },
+  {
+   "id": "r1FQFh6h4pU",
+   "title": "أكتر خروجة كنت بتستناها.. بيت تيتة 🥹",
+   "views": 5100,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.44
+  },
+  {
+   "id": "2dDvuYMi9JA",
+   "title": "هل أنت مطور العاب؟ 🤔🤔",
+   "views": 5000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.43
+  },
+  {
+   "id": "DeY23FZz_q4",
+   "title": "She Never Said Sorry 💔 #shorts",
+   "views": 823000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.41
+  },
+  {
+   "id": "I2y_k2pBXao",
+   "title": "فعل الخير - الحلقة 11 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 2000,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.4
+  },
+  {
+   "id": "ro1kmfzSf1w",
+   "title": "3- The Prophetic Biography | The Childhood of the Prophet ﷺ.. What happened during the chest-open...",
+   "views": 1400,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.4
+  },
+  {
+   "id": "FaCCDx18IIQ",
+   "title": "أمي وهي تشتري مقاضي رمضان 😭 #shorts",
+   "views": 5500,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.38
+  },
+  {
+   "id": "9k-8kBAss74",
+   "title": "4- The Prophetic Biography | Who Shall Place the Black Stone? The Dispute of the Quraysh and the ...",
+   "views": 1300,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.37
+  },
+  {
+   "id": "V5Hhyyfp99o",
+   "title": "فعل الخير - الحلقة 11 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 1800,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.36
+  },
+  {
+   "id": "nX6RTizuzQU",
+   "title": "سر اختلاف لون البشرة بين الناس",
+   "views": 1100,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.31
+  },
+  {
+   "id": "Y3GuaEzSWVI",
+   "title": "الحسد - الحلقة 12 - مغامرات سالم - قصص أطفال - قصص قبل النوم",
+   "views": 1500,
+   "tab": "shorts",
+   "channel": "زاد الحروف (زين وزينة)",
+   "channel_median": 5050.0,
+   "multiple": 0.3
+  },
+  {
+   "id": "r9tviry4kwk",
+   "title": "The El-Naddaha and the Devil’s Song!! True Scary Stories | My Story Animation",
+   "views": 310000,
+   "tab": "videos",
+   "channel": "حكايتي انيميشن Aya animation",
+   "channel_median": 1100000.0,
+   "multiple": 0.28
+  },
+  {
+   "id": "mIsLGMU9oBs",
+   "title": "\"Boys Don't Cry.\" 💔 #shorts",
+   "views": 569000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.28
+  },
+  {
+   "id": "T_XtecsknvU",
+   "title": "الوضع بالصيف 😭 #shorts",
+   "views": 3900,
+   "tab": "shorts",
+   "channel": "فلوشة falosha",
+   "channel_median": 14500.0,
+   "multiple": 0.27
+  },
+  {
+   "id": "1Rvx7hh1xM8",
+   "title": "المنبه ملوش لازمة!! #storytime #animation",
+   "views": 2400,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.21
+  },
+  {
+   "id": "TOAJSizkqCM",
+   "title": "ليه العنكبوت مش بيلزق فى الخيوط اللي بينسجها زي باقي الحشرات",
+   "views": 593,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.17
+  },
+  {
+   "id": "xy65YnaBgMU",
+   "title": "آية الكرسي",
+   "views": 2000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.17
+  },
+  {
+   "id": "VqFE6eLYtrA",
+   "title": "واحد ضد 100 ألف جندي… والمشتركين بيحاربوا معايا! #storytime #animation",
+   "views": 2000,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.17
+  },
+  {
+   "id": "iCBTEUPFmPU",
+   "title": "ليه الصعيد اسمه صعيد وهو تحت؟ 🤔",
+   "views": 1500,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.13
+  },
+  {
+   "id": "_nakRPV0KN0",
+   "title": "كيف تتأكد أن دعائك مستجاب",
+   "views": 399,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.11
+  },
+  {
+   "id": "oLwWQt92Xy4",
+   "title": "قران",
+   "views": 1300,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.11
+  },
+  {
+   "id": "YU5lZvIvAP0",
+   "title": "10- The Prophetic Biography | The Story of Hamza ibn Abd al-Muttalib's Conversion to Islam | The ...",
+   "views": 322,
+   "tab": "videos",
+   "channel": "حواديت ماما دودو",
+   "channel_median": 3500.0,
+   "multiple": 0.09
+  },
+  {
+   "id": "5LVacd1l3e8",
+   "title": "\"I Don't Care Who Started It!\" 😡#shorts",
+   "views": 51000,
+   "tab": "shorts",
+   "channel": "Two Kinds of Parents",
+   "channel_median": 2000000.0,
+   "multiple": 0.03
+  },
+  {
+   "id": "A5XqzrAt7as",
+   "title": "هذه ليست شجرة الزقوم هذه لمجرد التشبيه",
+   "views": 340,
+   "tab": "shorts",
+   "channel": "clomation",
+   "channel_median": 11500.0,
+   "multiple": 0.03
+  },
+  {
+   "id": "_NuSycJ4ZKo",
+   "title": "إزاي الحرباية بتصطاد وهي أبطأ من أكلها؟! 🦎",
+   "views": 8,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 0.01
+  },
+  {
+   "id": "5wFLC8uStFs",
+   "title": "مين بيسيبلك نصها؟ 🤎 آخر حتة بسبوسة في البيت | كرتون مصري",
+   "views": 12,
+   "tab": "shorts",
+   "channel": "Yaa ياء",
+   "channel_median": 1200,
+   "multiple": 0.01
+  }
+ ]
+}
