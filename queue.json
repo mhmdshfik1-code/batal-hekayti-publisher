@@ -326,5 +326,47 @@
   "cover": "media/v3_ep04_cover.jpg",
   "cover_youtube": "media/v3_ep04_cover_youtube.jpg",
   "script": "v3/episodes/hook_2026-12-29.json"
+ },
+ {
+  "id": "nv_r07a",
+  "date": "2027-01-08",
+  "variant": "repeat",
+  "variant_of": "r07",
+  "variant_kind": "a_new_hook",
+  "title": "nv_r07a_الكشاف",
+  "video": "media/nv_r07a.mp4",
+  "caption": "مين عنده عيل بيشوف ديناصور في كل ضلمة؟ 🦖🔦\nالحلقة الجاية: الصوت اللي في الدولاب.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "needs_video",
+  "cover": "media/nv_r07a_cover.jpg",
+  "cover_youtube": "media/nv_r07a_cover_youtube.jpg",
+  "script": "v2/episodes/variants_2027-01-01.json"
+ },
+ {
+  "id": "nv_r07b",
+  "date": "2027-01-10",
+  "variant": "repeat",
+  "variant_of": "r07",
+  "variant_kind": "b_same_template_new_topic",
+  "title": "nv_r07b_الغسالة",
+  "video": "media/nv_r07b.mp4",
+  "caption": "الشراب الفردة اللي مالوش أخ… مين عنده؟ 🧦😂\nالحلقة الجاية: التحقيق في الفردة التانية.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "needs_video",
+  "cover": "media/nv_r07b_cover.jpg",
+  "cover_youtube": "media/nv_r07b_cover_youtube.jpg",
+  "script": "v2/episodes/variants_2027-01-01.json"
+ },
+ {
+  "id": "nv_r07c",
+  "date": "2027-01-12",
+  "variant": "repeat",
+  "variant_of": "r07",
+  "variant_kind": "c_other_character_place",
+  "title": "nv_r07c_ساعة تيتا",
+  "video": "media/nv_r07c.mp4",
+  "caption": "أول ليلة برا البيت… كل صوت بيبقى وحش 😅 طفلك بينام عند تيتا؟\nالحلقة الجاية: عمر نام ولا لأ؟\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "status": "needs_video",
+  "cover": "media/nv_r07c_cover.jpg",
+  "cover_youtube": "media/nv_r07c_cover_youtube.jpg",
+  "script": "v2/episodes/variants_2027-01-01.json"
  }
 ]
