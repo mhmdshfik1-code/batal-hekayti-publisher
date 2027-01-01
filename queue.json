@@ -243,10 +243,13 @@
   "title": "nv_r04b_قطة الجيران",
   "video": "media/nv_r04b.mp4",
   "caption": "قطة صغيرة… ورعب كبير 😹 مين في بيتكم بيخاف من القطط؟\nالحلقة الجاية: القطة رجعت.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
-  "status": "queued",
+  "status": "published",
   "cover": "media/nv_r04b_cover.jpg",
   "cover_youtube": "media/nv_r04b_cover_youtube.jpg",
-  "script": "v2/episodes/variants_2026-12-25.json"
+  "script": "v2/episodes/variants_2026-12-25.json",
+  "ig_mode": "url_cover",
+  "permalink": "https://www.instagram.com/reel/Dhn7Z3FssNW/",
+  "fb_permalink": "https://www.facebook.com/reel/1195838306189780/"
  },
  {
   "id": "nv_r04c",
@@ -257,10 +260,11 @@
   "title": "nv_r04c_أول يوم في النادي",
   "video": "media/nv_r04c.mp4",
   "caption": "أول يوم في مكان جديد وطفلك لازق فيكي؟ 🫣 احكيلنا في التعليقات.\nالحلقة الجاية: تاني يوم.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
-  "status": "queued",
+  "status": "paused",
   "cover": "media/nv_r04c_cover.jpg",
   "cover_youtube": "media/nv_r04c_cover_youtube.jpg",
-  "script": "v2/episodes/variants_2026-12-25.json"
+  "script": "v2/episodes/variants_2026-12-25.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت"
  },
  {
   "id": "v3_ep01",
@@ -288,10 +292,13 @@
   "video": "media/v3_ep02.mp4",
   "caption": "مين عنده طفل «مش جعان» لحد ما يشوف أكل أخوه؟ 😂\nالحلقة الجاية: ألبوم عمر.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
-  "status": "queued",
+  "status": "published",
   "cover": "media/v3_ep02_cover.jpg",
   "cover_youtube": "media/v3_ep02_cover_youtube.jpg",
-  "script": "v3/episodes/scout_2026-12-27.json"
+  "script": "v3/episodes/scout_2026-12-27.json",
+  "ig_mode": "url_cover",
+  "permalink": "https://www.instagram.com/reel/DhqgMC7J0gw/",
+  "fb_permalink": "https://www.facebook.com/reel/1561792159343945/"
  },
  {
   "id": "v3_ep03",
@@ -302,10 +309,11 @@
   "video": "media/v3_ep03.mp4",
   "caption": "الطفل الأول ليه ألف صورة… والتاني ليه كام؟ 😂\nإيه اللي ورا الكنبة؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF لقبل النوم: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
-  "status": "queued",
+  "status": "paused",
   "cover": "media/v3_ep03_cover.jpg",
   "cover_youtube": "media/v3_ep03_cover_youtube.jpg",
-  "script": "v3/episodes/scout_2026-12-27.json"
+  "script": "v3/episodes/scout_2026-12-27.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت"
  },
  {
   "id": "v3_ep04",
@@ -316,10 +324,11 @@
   "video": "media/v3_ep04.mp4",
   "caption": "ابنك بيقول «آسف» وبيعملها تاني؟ جرّبي «نصلّحها إزاي؟» 😉\nوالكورة؟ الحلقة الجاية نشوف.\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
-  "status": "queued",
+  "status": "paused",
   "cover": "media/v3_ep04_cover.jpg",
   "cover_youtube": "media/v3_ep04_cover_youtube.jpg",
-  "script": "v3/episodes/hook_2026-12-29.json"
+  "script": "v3/episodes/hook_2026-12-29.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت"
  },
  {
   "id": "v3_ep05",
@@ -330,10 +339,11 @@
   "video": "media/v3_ep05.mp4",
   "caption": "إيه أغرب فطار عيالك عملوهولك؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
-  "status": "queued",
+  "status": "paused",
   "cover": "media/v3_ep05_cover.jpg",
   "cover_youtube": "media/v3_ep05_cover_youtube.jpg",
-  "script": "v3/episodes/hooktest_2026-12-30.json"
+  "script": "v3/episodes/hooktest_2026-12-30.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت والشكل الجديد"
  },
  {
   "id": "v3_ep06",
@@ -344,10 +354,11 @@
   "video": "media/v3_ep06.mp4",
   "caption": "آخر مرة ابنك سكت، لقيتي إيه؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
-  "status": "queued",
+  "status": "paused",
   "cover": "media/v3_ep06_cover.jpg",
   "cover_youtube": "media/v3_ep06_cover_youtube.jpg",
-  "script": "v3/episodes/hooktest_2026-12-30.json"
+  "script": "v3/episodes/hooktest_2026-12-30.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت والشكل الجديد"
  },
  {
   "id": "v3_ep07",
@@ -358,9 +369,10 @@
   "video": "media/v3_ep07.mp4",
   "caption": "ابنك كمان بياكل عند تيتا بس؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
   "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
-  "status": "queued",
+  "status": "paused",
   "cover": "media/v3_ep07_cover.jpg",
   "cover_youtube": "media/v3_ep07_cover_youtube.jpg",
-  "script": "v3/episodes/hooktest_2026-12-30.json"
+  "script": "v3/episodes/hooktest_2026-12-30.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت والشكل الجديد"
  }
 ]
