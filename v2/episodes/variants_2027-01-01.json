@@ -1,0 +1,74 @@
+[
+ {"id": "nv_r07a", "title": "الكشاف", "variant_of": "r07", "variant_kind": "a_new_hook", "template": "متأكد_إن_فيه_وحش",
+  "hooks": ["عمر نايم ماسك الكشاف بقاله تلات ليالي!", "ابنك بيخاف ينام والنور مطفي؟", "الديناصور صحي يا ماما!", "مين عنده عيل بينام بالكشاف؟", "تلات ليالي والكشاف منوّر!"],
+  "hook_text": "نايم<br>بالكشاف!", "cover_words": "الديناصور صحي",
+  "yt_title": "عمر نايم بالكشاف تلات ليالي 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {"text": "عمر نايم ماسك الكشاف… بقاله تلات ليالي!"},
+   {"text": "ماما طفّت النور، وعمر قال: الديناصور صحي!"},
+   {"text": "أمل قالت: ديناصور؟ دي شماعة هدومك!"},
+   {"text": "عمر نوّر الكشاف… وطلعت فعلاً شماعة."},
+   {"text": "بس يا ترى الصوت اللي جاي من الدولاب ده إيه؟"}
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {"text": "تابعنا: كل يوم حكاية", "at_s": 3.3, "secs": 2.7},
+  "end": {"h": "بيحصل عندكم؟", "sub": "كل يوم حكاية<br>من بيت عمر وأمل", "btn": "تابعنا"},
+  "tempo": 1.17,
+  "sfx": [{"at": 2, "name": "boing", "card": "🦖 صحي!"}],
+  "caption": "مين عنده عيل بيشوف ديناصور في كل ضلمة؟ 🦖🔦\nالحلقة الجاية: الصوت اللي في الدولاب.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   ["omar", "lying in bed under a blanket hugging a small yellow flashlight, wide awake eyes, dim cosy bedroom at night"],
+   ["omar", "sitting up in bed pointing at a dark corner with a scared face, dim bedroom at night"],
+   ["amal omar", "Amal standing by the bed with hands on hips laughing, Omar hiding under the blanket, dim bedroom at night"],
+   ["omar", "shining a yellow flashlight at a coat rack with a jacket on it in the corner, relieved silly smile, bedroom at night"],
+   ["omar", "peeking over his blanket toward a closed wooden wardrobe with one raised eyebrow, dim bedroom at night"]
+  ]},
+ {"id": "nv_r07b", "title": "الغسالة", "variant_of": "r07", "variant_kind": "b_same_template_new_topic", "template": "متأكد_إن_فيه_وحش",
+  "hooks": ["أمل متأكدة إن الغسالة بتاكل الشرابات!", "فين الفردة التانية يا ماما؟", "الغسالة دي وحش!", "عندكم شراب فردة واحدة؟", "أمل قررت تمسك الغسالة متلبسة!"],
+  "hook_text": "الغسالة<br>بتاكل!", "cover_words": "فين الفردة؟",
+  "yt_title": "أمل متأكدة إن الغسالة بتاكل الشرابات 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {"text": "أمل متأكدة إن الغسالة بتاكل الشرابات!"},
+   {"text": "كل ما ماما تشغلها، أمل تجري ورا الكنبة."},
+   {"text": "عمر قال: هنمسكها متلبسة!"},
+   {"text": "فتحوا الباب… ولقوا الشراب لازق جوه."},
+   {"text": "أمل طبطبت عليها: سامحتك… بس فين الفردة التانية؟"}
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {"text": "تابعنا: كل يوم حكاية", "at_s": 3.3, "secs": 2.7},
+  "end": {"h": "بيحصل عندكم؟", "sub": "كل يوم حكاية<br>من بيت عمر وأمل", "btn": "تابعنا"},
+  "tempo": 1.17,
+  "sfx": [{"at": 2, "name": "whoosh", "card": "💨 اهربوا!"}],
+  "caption": "الشراب الفردة اللي مالوش أخ… مين عنده؟ 🧦😂\nالحلقة الجاية: التحقيق في الفردة التانية.\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   ["amal", "pointing accusingly at a plain white washing machine with a suspicious squint, bright laundry room"],
+   ["amal", "peeking from behind a sofa with wide scared eyes, living room"],
+   ["omar amal", "Omar and Amal tiptoeing toward a plain white washing machine like detectives, laundry room"],
+   ["omar amal", "both looking surprised into an open washing machine door, a single small striped sock stuck inside, laundry room"],
+   ["amal", "gently patting a plain white washing machine with a forgiving smile, holding one small striped sock, laundry room"]
+  ]},
+ {"id": "nv_r07c", "title": "ساعة تيتا", "variant_of": "r07", "variant_kind": "c_other_character_place", "template": "متأكد_إن_فيه_وحش",
+  "hooks": ["أول ليلة عند تيتا… والطرقة ضلمة خالص!", "الساعة دي بتتكلم!", "ابنك بيخاف ينام برا البيت؟", "تك… تك… مين هناك؟", "أمل نامت إزاي عند تيتا؟"],
+  "hook_text": "مين<br>هناك؟", "cover_words": "ساعة تيتا",
+  "yt_title": "أول ليلة عند تيتا والطرقة ضلمة 😱 كرتون مصري عمر وأمل",
+  "lines": [
+   {"text": "أول ليلة عند تيتا… والطرقة ضلمة خالص!"},
+   {"text": "أمل مسكت إيد عمر: فيه حاجة بتتكلم!"},
+   {"text": "تك… تك… تك… وعمر كمان بلع ريقه."},
+   {"text": "نونو نوّر، وطلعت ساعة تيتا القديمة."},
+   {"text": "أمل عدّت التكات لحد ما نامت… ويا ترى عمر نام؟"}
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {"text": "تابعنا: كل يوم حكاية", "at_s": 3.3, "secs": 2.7},
+  "end": {"h": "بيحصل عندكم؟", "sub": "كل يوم حكاية<br>من بيت عمر وأمل", "btn": "تابعنا"},
+  "tempo": 1.17,
+  "sfx": [{"at": 3, "name": "pop", "card": "⏰ تك تك!"}],
+  "caption": "أول ليلة برا البيت… كل صوت بيبقى وحش 😅 طفلك بينام عند تيتا؟\nالحلقة الجاية: عمر نام ولا لأ؟\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "scenes": [
+   ["amal omar", "standing close together in pajamas at the start of a long dark hallway in an old cosy house at night"],
+   ["amal omar", "Amal holding Omar's hand tightly with wide scared eyes, dark hallway at night"],
+   ["omar", "gulping nervously with big eyes, dark hallway of an old house at night"],
+   ["omar nonu", "the firefly Nonu glowing and lighting up a tall old wooden grandfather clock with a plain face without numbers, Omar looking up relieved, hallway at night"],
+   ["amal", "asleep in a cosy bed with a peaceful smile, soft moonlight, old house bedroom at night"]
+  ]}
+]
