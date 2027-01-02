@@ -329,5 +329,50 @@
   "cover_youtube": "media/v3_ep04_cover_youtube.jpg",
   "script": "v3/episodes/hook_2026-12-29.json",
   "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت"
+ },
+ {
+  "id": "v3_ep05",
+  "date": "2027-01-05",
+  "variant": "v3_hook",
+  "title": "v3_ep05_فطار المفاجأة",
+  "yt_title": "ماما ماتدخليش المطبخ 😂 كرتون مصري عمر وأمل",
+  "video": "media/v3_ep05.mp4",
+  "caption": "إيه أغرب فطار عيالك عملوهولك؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "status": "paused",
+  "cover": "media/v3_ep05_cover.jpg",
+  "cover_youtube": "media/v3_ep05_cover_youtube.jpg",
+  "script": "v3/episodes/hooktest_2026-12-30.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت والشكل الجديد"
+ },
+ {
+  "id": "v3_ep06",
+  "date": "2027-01-06",
+  "variant": "v3_hook",
+  "title": "v3_ep06_السكوت الغريب",
+  "yt_title": "لما ابنك يسكت فجأة 😂 كرتون مصري عمر وأمل",
+  "video": "media/v3_ep06.mp4",
+  "caption": "آخر مرة ابنك سكت، لقيتي إيه؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "status": "paused",
+  "cover": "media/v3_ep06_cover.jpg",
+  "cover_youtube": "media/v3_ep06_cover_youtube.jpg",
+  "script": "v3/episodes/hooktest_2026-12-30.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت والشكل الجديد"
+ },
+ {
+  "id": "v3_ep07",
+  "date": "2027-01-07",
+  "variant": "v3_hook",
+  "title": "v3_ep07_عند تيتا بس",
+  "yt_title": "ليه ابنك بياكل عند تيتا بس؟ 😂 كرتون مصري عمر وأمل",
+  "video": "media/v3_ep07.mp4",
+  "caption": "ابنك كمان بياكل عند تيتا بس؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "status": "paused",
+  "cover": "media/v3_ep07_cover.jpg",
+  "cover_youtube": "media/v3_ep07_cover_youtube.jpg",
+  "script": "v3/episodes/hooktest_2026-12-30.json",
+  "paused_reason": "2027-01-01 محمد: وقف لحد موافقته على عيّنة الصوت والشكل الجديد"
  }
 ]

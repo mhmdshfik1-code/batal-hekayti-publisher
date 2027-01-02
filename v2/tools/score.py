@@ -66,6 +66,7 @@ def score(ep, prev=()):
     body = " ".join(lines)
     allt = body + " " + ep.get("caption", "") + " " + ep.get("hook_text", "")
     res, fails = [], []
+    ht = ep.get("hook_test")  # «ثبّت قبل ما تكبّر» 30/12→13/1: أول ثانيتين + 25–30 ث
 
     def item(name, pts, ok, why=""):
         res.append({"item": name, "max": pts, "got": pts if ok else 0, **({} if ok else {"why": why})})
@@ -79,10 +80,16 @@ def score(ep, prev=()):
         kinds = [k for k, rx in ASKS.items() if re.search(rx, ask_txt)]
         if len(kinds) != 1: fails.append(f"لازم طلب واحد بس، لقيت {len(kinds)}: {kinds}")
         if ep["ask"]["at_s"] >= ASK_BEFORE_S: fails.append(f"الطلب عند ث {ep['ask']['at_s']} (لازم قبل {ASK_BEFORE_S})")
+        if ht:
+            if words(ep["lines"][0]["text"]) > 7: fails.append("أول سطر أطول من 7 كلمات (لازم يخلص قبل ≈3.5 ث)")
+            if re.match(r"(كان |مرة |في يوم|النهارده |أهلا|إزيكم)", ep["lines"][0]["text"]): fails.append("تمهيد قبل الحدث")
+            sh = (ep.get("shots") or [[]])[0]
+            if len(sh) < 2 or sh[0][2] * (ep.get("first_line_s") or 3.3) > 2.1: fails.append("مافيش قطعة صورة في أول ثانيتين")
         w = sameness(ep, list(prev))
         if w: fails.append(w)
     dur = ep.get("duration_s") or round(words(body + " " + ep.get("cta", "")) / WPS, 1)
-    item("الطول 20–30 ث", 1.5, 20 <= dur <= 30, f"{dur} ث")
+    lo = 25 if ht else 20
+    item(f"الطول {lo}–30 ث", 1.5, lo <= dur <= 30, f"{dur} ث")
     first = lines[0] if lines else ""
     hook_ok = words(first) <= 9 and re.search(r"[!؟?]|مش |لأ|ليه", first) and words(ep.get("hook_text", "").replace("<br>", " ")) <= 5
     item("هوك: أول سطر ≤ 9 كلمات فيه صراع + نص الشاشة ≤ 5 كلمات", 1.5, bool(hook_ok), first)

@@ -1,0 +1,531 @@
+[
+ {
+  "id": "v3_ep08",
+  "title": "كوباية الشاي",
+  "template": "عدّاد",
+  "hook_test": true,
+  "hooks": [
+   "أول ما ماما تقعد، البيت كله ينادي!",
+   "ماما قعدت تشرب الشاي؟ مش هتلحق!",
+   "كام مرة سخّنتي الشاي النهارده؟",
+   "يا ماما! يا ماما! يا ماما!",
+   "الشاي سخن، وماما لسه ماقعدتش."
+  ],
+  "titles": [
+   "أول ما ماما تقعد",
+   "الشاي برد تاني",
+   "يا ماما يا ماما",
+   "سبع مرات",
+   "لعبة السكوت",
+   "عمر بيبصلي",
+   "فين الكورة يا ماما",
+   "شاي ماما",
+   "ماما قعدت خلاص",
+   "البيت كله بينادي"
+  ],
+  "titles_pick": [
+   "أول ما ماما تقعد",
+   "عمر بيبصلي"
+  ],
+  "hook_text": "قعدت؟ الحقوها!",
+  "cover_words": "يا مامااا!",
+  "yt_title": "أول ما ماما تقعد 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "أول ما ماما تقعد، البيت كله ينادي!"
+   },
+   {
+    "text": "عمر نادى: يا ماما، فين الكورة؟"
+   },
+   {
+    "text": "وأمل نادت: يا ماما، عمر بيبصلي!"
+   },
+   {
+    "text": "وماما قامت وقعدت سبع مرات!"
+   },
+   {
+    "text": "عمر قال لأمل: تعالي نلعب لعبة السكوت."
+   },
+   {
+    "text": "ماما شربت الشاي سخن، وقالت: هما فين؟"
+   }
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "sfx": [
+   {
+    "at": 4,
+    "name": "pop",
+    "card": "☕ تاني؟!",
+    "off": 1.4
+   }
+  ],
+  "caption": "كام مرة بتسخّني الشاي في اليوم؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "captions": "short",
+  "hook_pill": true,
+  "hook_top": 900,
+  "hook_secs": 1.7,
+  "focus": {
+   "1": {
+    "y": 0.36
+   },
+   "2": {
+    "y": 0.36
+   }
+  },
+  "scenes": [
+   [
+    "omar",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, mouth open calling out happily, looking up, arms down out of view, living room background, close-up"
+   ],
+   [
+    "amal",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, mouth open calling out, annoyed funny eyebrows, both denim overall straps on her shoulders over the striped shirt, living room background, close-up"
+   ],
+   [
+    "omar",
+    "standing in a tidy living room looking under a sofa cushion for something, puzzled face, both feet flat on the floor, no flashlight"
+   ],
+   [
+    "omar amal",
+    "sitting apart on a living room sofa, the boy looking sideways at the girl with a cheeky smile and his empty hands on his knees, the girl with crossed arms pouting, daylight, no lamp, no flashlight, nothing in their hands"
+   ],
+   [
+    "omar amal",
+    "sitting on a living room carpet facing each other, lips tightly closed, cheeks puffed, trying not to laugh, empty hands resting on their knees, daylight, no flashlight, nothing in their hands"
+   ],
+   [
+    "amal",
+    "sitting on a living room carpet with one finger on her closed lips, playful smile, both denim overall straps on her shoulders over the striped shirt"
+   ]
+  ],
+  "shots": [
+   [
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     0.6
+    ],
+    [
+     "full",
+     2,
+     0.4
+    ]
+   ],
+   [
+    [
+     "full",
+     3,
+     0.65
+    ],
+    [
+     "full",
+     1,
+     0.35
+    ]
+   ],
+   [
+    [
+     "full",
+     2,
+     0.4
+    ],
+    [
+     "full",
+     4,
+     0.6
+    ]
+   ],
+   [
+    [
+     "split",
+     [
+      2,
+      1
+     ],
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     5,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     6,
+     1
+    ]
+   ]
+  ],
+  "sfx_top": 900
+ },
+ {
+  "id": "v3_ep09",
+  "title": "أمل بقت ماما",
+  "template": "تقليد",
+  "hook_test": true,
+  "hooks": [
+   "أمل لبست شبشب ماما، وبقت ماما!",
+   "بنتك بتقلّدك؟ اسمعي بتقول إيه!",
+   "عندنا أكل في البيت!",
+   "هعدّ لحد تلاتة!",
+   "الشبشب كبير، والكلام أكبر."
+  ],
+  "titles": [
+   "لما بنتك تقلّدك",
+   "أمل بقت ماما",
+   "شبشب ماما",
+   "عندنا أكل في البيت",
+   "هعدّ لتلاتة",
+   "كام مرة قلت الكلام ده",
+   "ماما الصغيرة",
+   "هو أنا بقول كده",
+   "عمر عايز بيتزا",
+   "نسخة ماما"
+  ],
+  "titles_pick": [
+   "لما بنتك تقلّدك",
+   "ماما الصغيرة"
+  ],
+  "hook_text": "أمل بقت ماما!",
+  "cover_words": "هعدّ لتلاتة!",
+  "yt_title": "لما بنتك تقلّدك 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "أمل لبست شبشب ماما، وبقت ماما!"
+   },
+   {
+    "text": "قالت لعمر: أنا قلت كام مرة؟"
+   },
+   {
+    "text": "عمر قال: عايز بيتزا يا ماما!"
+   },
+   {
+    "text": "قالت له: عندنا أكل في البيت!"
+   },
+   {
+    "text": "ماما ضحكت: هو أنا بقول كده؟"
+   },
+   {
+    "text": "وأمل ردت: هعدّ لحد تلاتة!"
+   }
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "sfx": [
+   {
+    "at": 4,
+    "name": "boing",
+    "card": "🍚 أكل البيت!",
+    "off": 1.2
+   }
+  ],
+  "caption": "إيه الجملة اللي عيالك حفظوها منك؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "captions": "short",
+  "hook_pill": true,
+  "hook_top": 1070,
+  "hook_secs": 1.7,
+  "focus": {
+   "1": {
+    "y": 0.36
+   },
+   "2": {
+    "y": 0.36
+   }
+  },
+  "scenes": [
+   [
+    "amal",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, funny bossy face with one raised eyebrow and closed mouth, both denim overall straps on her shoulders over the striped shirt, living room background, close-up"
+   ],
+   [
+    "omar",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, surprised face with small open mouth, living room background, close-up"
+   ],
+   [
+    "amal",
+    "standing in a living room with both hands on her hips like a strict little mother, wearing big oversized blue house slippers over her socks, funny bossy face"
+   ],
+   [
+    "omar",
+    "sitting on a small chair in a living room, one hand on his tummy, asking with pleading eyes, both shoes on the floor, no flashlight"
+   ],
+   [
+    "amal",
+    "full body, standing in a living room pointing one finger up, bossy proud face, wearing big oversized blue house slippers, both denim overall straps on her shoulders over the striped shirt"
+   ],
+   [
+    "amal",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, cheeky confident smile with one raised eyebrow, looking up, both denim overall straps on her shoulders over the striped shirt, living room background, close-up"
+   ]
+  ],
+  "shots": [
+   [
+    [
+     "full",
+     1,
+     0.5
+    ],
+    [
+     "full",
+     3,
+     0.5
+    ]
+   ],
+   [
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     4,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     5,
+     0.6
+    ],
+    [
+     "full",
+     2,
+     0.4
+    ]
+   ],
+   [
+    [
+     "split",
+     [
+      2,
+      1
+     ],
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     6,
+     1
+    ]
+   ]
+  ],
+  "sfx_top": 250
+ },
+ {
+  "id": "v3_ep10",
+  "title": "آخر طلب قبل النوم",
+  "template": "قايمة_طلبات",
+  "hook_test": true,
+  "hooks": [
+   "عمر نام خلاص؟ استني دقيقة واحدة!",
+   "ابنك بيعطش بس لما ينام؟",
+   "هو السمك بينام إزاي؟",
+   "تصبحوا على خير، للمرة الرابعة!",
+   "النور اتقفل، وعمر رجع تاني."
+  ],
+  "titles": [
+   "آخر طلب قبل النوم",
+   "السمك بينام إزاي",
+   "أنا عطشان يا ماما",
+   "عمر نام خلاص",
+   "للمرة الرابعة",
+   "تصبحي على خير",
+   "آخر سؤال",
+   "رجع تاني",
+   "ساعة النوم",
+   "أمل صحيت"
+  ],
+  "titles_pick": [
+   "آخر طلب قبل النوم",
+   "السمك بينام إزاي"
+  ],
+  "hook_text": "نام خلاص؟",
+  "cover_words": "آخر طلب!",
+  "yt_title": "آخر طلب قبل النوم 😂 كرتون مصري عمر وأمل",
+  "lines": [
+   {
+    "text": "عمر نام خلاص؟ استني دقيقة واحدة!"
+   },
+   {
+    "text": "رجع وقال: يا ماما، أنا عطشان."
+   },
+   {
+    "text": "ورجع تاني: نسيت أقول تصبحي على خير."
+   },
+   {
+    "text": "ورجع تالت: هو السمك بينام إزاي؟"
+   },
+   {
+    "text": "ماما قالت: آخر سؤال، وبعدها ننام."
+   },
+   {
+    "text": "عمر نام، وأمل صحيت: ماما، أنا عطشانة!"
+   }
+  ],
+  "cta": "بيحصل عندكم؟ تابعنا، كل يوم حكاية.",
+  "ask": {
+   "text": "تابعنا: كل يوم حكاية",
+   "at_s": 3.3,
+   "secs": 2.7
+  },
+  "end": {
+   "h": "بيحصل عندكم؟",
+   "sub": "كل يوم حكاية<br>من بيت عمر وأمل",
+   "btn": "تابعنا"
+  },
+  "first_comment": "هدية لطفلك من غير أي مقابل: حكاية «سليم والنور الصغير» كاملة PDF 💛 https://mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya/",
+  "tempo": 1.17,
+  "sfx": [
+   {
+    "at": 4,
+    "name": "boing",
+    "card": "🐟 إيه؟!",
+    "off": 1.2
+   }
+  ],
+  "caption": "إيه أغرب سؤال جالك وقت النوم؟ 😂\nهدية: حكاية PDF: mhmdshfik1-code.github.io/batal-hekayti-publisher/hedeya\nالرسم والصوت بالذكاء الاصطناعي، والأطفال وهميين.\n\n#بطل_حكايتي #عمر_وأمل #تربية_الأطفال #أمهات_مصر #صنع_بالذكاء_الاصطناعي",
+  "captions": "short",
+  "hook_pill": true,
+  "hook_top": 1070,
+  "hook_secs": 1.7,
+  "focus": {
+   "1": {
+    "y": 0.36
+   },
+   "2": {
+    "y": 0.36
+   }
+  },
+  "scenes": [
+   [
+    "omar",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, wide awake with big open eyes and a cheeky closed-mouth smile, cozy bedroom at night background, close-up"
+   ],
+   [
+    "amal",
+    "head and shoulders of a cute small 6-year-old child with a round chubby childish face, small nose, short chin and big eyes, same cartoon proportions as the reference sheet, sleepy half-open eyes, small smile, both denim overall straps on her shoulders over the striped shirt, cozy bedroom at night background, close-up"
+   ],
+   [
+    "omar",
+    "standing in a cozy bedroom at night holding an empty plastic cup with both hands, pleading face, no flashlight"
+   ],
+   [
+    "omar",
+    "standing in a half-open bedroom doorway waving one hand, cheerful smile, no flashlight"
+   ],
+   [
+    "omar",
+    "standing in a cozy bedroom at night with one finger on his chin, curious thinking face, no flashlight"
+   ],
+   [
+    "amal",
+    "sitting up in a cozy bed with a blanket over her legs at night, wide awake, raising one hand, both denim overall straps on her shoulders over the striped shirt"
+   ]
+  ],
+  "shots": [
+   [
+    [
+     "full",
+     1,
+     0.5
+    ],
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     0.5
+    ]
+   ],
+   [
+    [
+     "full",
+     3,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     4,
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     5,
+     0.6
+    ],
+    [
+     "full",
+     1,
+     0.4
+    ]
+   ],
+   [
+    [
+     "split",
+     [
+      1,
+      2
+     ],
+     1
+    ]
+   ],
+   [
+    [
+     "full",
+     2,
+     0.45
+    ],
+    [
+     "full",
+     6,
+     0.55
+    ]
+   ]
+  ],
+  "sfx_top": 250
+ }
+]

@@ -27,7 +27,7 @@ def prep(e, D):
     n = len(lines)
     end = dict(END, **e.get("end", {}))
     if e.get("ask"): r["ask"] = e["ask"]
-    for k in ("hook_top", "hook_secs", "hook_pill", "shots", "focus", "captions"):  # shots = لقطات كل سطر (full/split)، captions=short = سطر واحد قصير
+    for k in ("hook_top", "sfx_top", "hook_secs", "hook_pill", "shots", "focus", "captions"):  # shots = لقطات كل سطر (full/split)، captions=short = سطر واحد قصير
         if e.get(k): r[k] = e[k]
     r.update(hook=e["hook_text"], scenes=n, cta_spoken=[n, n + 1], tempo=e.get("tempo", 1.1), page_flip=False, end=end,
              sfx=[[s["at"], SFX.get(s["name"], s["name"]), 0.4, s.get("off", 0.3), s["card"]] for s in e.get("sfx", [])])

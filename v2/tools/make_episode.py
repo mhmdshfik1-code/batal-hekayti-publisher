@@ -77,7 +77,7 @@ if CFG.get('captions')=='short':
         for k,w in enumerate(ws):  # الجملة بين علامتين ترقيم، وبتتقسّم بالتساوي على سطور بحد أقصى 3 كلمات (مافيش كلمة لوحدها)
             if not grp or ws[k-1][-1] in '،!؟:…': grp.append([])
             grp[-1].append(k)
-        grp=[list(map(int,x)) for g in grp for x in np.array_split(g,-(-len(g)//3))]
+        grp=[list(map(int,x)) for g in grp for x in np.array_split(g,max(-(-len(g)//3),2 if len(g)>1 and len(' '.join(ws[k] for k in g))>21 else 1))]  # 31/12: 3 كلمات طوال بيخرجوا من الكادر
         for gi,g in enumerate(grp):
             s0=a+(st[g[0]] if gi else 0); e0=a+st[grp[gi+1][0]] if gi+1<len(grp) else b
             CAPW[len(CAP)]=[a+st[k] for k in g]; CAP.append((s0,e0,' '.join(ws[k] for k in g)))
